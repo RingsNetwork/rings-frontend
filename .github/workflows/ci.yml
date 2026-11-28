@@ -112,7 +112,15 @@ jobs:
           tool: trunk@${{ env.TRUNK_VERSION }}
 
       - name: Build Rings frontend extension package
-        run: npm run package:extension
+        run: |
+          npm run package:extension
+          (cd dist-extension && zip -qr ../rings-extension.zip .)
+
+      - name: Upload Chrome MV3 extension artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: rings-extension
+          path: rings-extension.zip
 
       - name: Test Rings frontend static shell
         run: npm run test:static-shell

@@ -1,12 +1,13 @@
-# Publishes https://rings.rs to GitHub Pages and emits packaged extension & web artifacts:
+# Publishes https://rings.rs to GitHub Pages:
 # - Browser frontend (`index.html`, Trunk + Yew, `article/` under `/blog/`) at the site root
 # - Upstream `RingsNetwork/rings` documentation (`docs/`, mdBook) under `/docs/`
 # - Upstream `RingsNetwork/rings` papers (`papers/`) under `/papers/`, plus `llms.txt` & `install.sh`
 #
-# During zero-downtime migration (before GitHub Pages workflow source is enabled on this
-# repository), the `build` job always produces and verifies the complete site & extension
-# artifacts, while `deploy` automatically activates as soon as Pages (`build_type: workflow`)
-# is enabled in repository settings.
+# Separation of concerns — `ci.yml` compiles, lints, packages the MV3 extension, and runs browser
+# regression suites; this workflow builds and ships the `rings.rs` site artifact. During
+# zero-downtime migration (before GitHub Pages workflow source is enabled on this repository),
+# `build` verifies the complete site output on every `main` push while `deploy` activates
+# automatically once Pages (`build_type: workflow`) is enabled in repository settings.
 name: Deploy site to Pages
 
 on:
@@ -32,7 +33,7 @@ env:
 
 jobs:
   build:
-    name: Build site and extension artifacts
+    name: Build site
     timeout-minutes: 45
     runs-on: ubuntu-latest
     outputs:
@@ -61,33 +62,22 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
 
-      - name: Install extension dependencies and icon renderer
-        run: |
-          npm ci --ignore-scripts
-          sudo apt-get update
-          sudo apt-get install -y librsvg2-bin
-
       - name: Install Trunk and mdBook
         uses: taiki-e/install-action@e67fa11c4b9316fa714ddf0abed07a0c3143b95b # v2.87.4
         with:
           tool: trunk@${{ env.TRUNK_VERSION }},mdbook@${{ env.MDBOOK_VERSION }}
 
-      - name: Build packaged Chrome MV3 extension
-        run: |
-          npm run package:extension
-          (cd dist-extension && zip -qr ../rings-extension.zip .)
-
-      - name: Upload Chrome MV3 extension artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: rings-extension
-          path: rings-extension.zip
-
       - name: Build frontend web app
         run: npm run build:web
 
       - name: Build documentation book into the site
-        run: mdbook build .upstream-rings/docs --dest-dir dist/docs
+        run: |
+          output="$(mdbook build .upstream-rings/docs --dest-dir dist/docs 2>&1)"
+          printf '%s\n' "$output"
+          if printf '%s\n' "$output" | grep -E 'ERROR|WARN'; then
+            echo "mdbook emitted warnings or errors" >&2
+            exit 1
+          fi
 
       - name: Publish llms.txt and install.sh at the site root
         run: |
