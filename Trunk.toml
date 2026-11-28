@@ -1,0 +1,36 @@
+[watch]
+watch = [
+  "index.html",
+  "src",
+  "assets",
+  "rings-webview-service-worker.js",
+  "build.rs",
+  "Cargo.toml",
+  "Trunk.toml",
+  "rings-upstream.json",
+  "static-shell.css",
+  "extension-assets",
+  "scripts/check_static_index.py",
+  "scripts/check-extension-docs.mts",
+  "scripts/package-extension.mts",
+  "scripts/test-extension-wallet-bridge.mts",
+  "tsconfig.base.json",
+  "tsconfig.extension-assets.json",
+  "tsconfig.scripts.json",
+]
+ignore = [
+  "dist",
+  "dist-extension",
+  ".generated",
+  ".upstream-rings",
+  "node_modules",
+]
+
+[[hooks]]
+stage = "post_build"
+command = "python3"
+command_arguments = ["scripts/check_static_index.py"]
+
+[hooks.windows]
+command = "python"
+command_arguments = ["scripts/check_static_index.py"]

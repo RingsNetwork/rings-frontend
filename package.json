@@ -1,0 +1,43 @@
+{
+  "name": "@ringsnetwork/rings-frontend",
+  "private": true,
+  "collaborators": ["RND <dev@rings.rs>"],
+  "description": "Rings Network browser console, landing & article site (rings.rs), Onion WebView, and Chrome MV3 extension.",
+  "homepage": "https://rings.rs",
+  "version": "0.2.0",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RingsNetwork/rings-frontend"
+  },
+  "scripts": {
+    "ensure:upstream": "python3 scripts/ensure_upstream_rings.py >/dev/null",
+    "check:extension-scripts": "biome check extension-assets/*.ts scripts/*.mts tsconfig.base.json tsconfig.extension-assets.json tsconfig.scripts.json",
+    "build:extension-scripts": "npm run ensure:upstream && npm run check:extension-scripts && rm -rf .generated && tsc -p tsconfig.extension-assets.json && tsc -p tsconfig.scripts.json && node .generated/scripts/check-extension-docs.mjs && node .generated/scripts/test-webview-service-worker.mjs && node .generated/scripts/test-webview-overlay.mjs && node .generated/scripts/test-extension-webview-contract.mjs && node .generated/scripts/test-extension-webview-service-worker.mjs",
+    "build:web": "npm run ensure:upstream && NO_COLOR=true trunk build --release",
+    "package:extension": "npm run build:extension-scripts && NO_COLOR=true trunk build --release && node .generated/scripts/package-extension.mjs",
+    "test:static-shell": "npm run ensure:upstream && tsc -p tsconfig.scripts.json && npm run build:web && node .generated/scripts/test-frontend-static-shell.mjs",
+    "test:papers-reader": "npm run ensure:upstream && python3 scripts/build_papers.py dist && tsc -p tsconfig.scripts.json && node .generated/scripts/test-papers-reader.mjs",
+    "test:extension-wallet": "npm run package:extension && node .generated/scripts/test-extension-wallet-bridge.mjs",
+    "test:extension-webview": "npm run package:extension && node .generated/scripts/test-extension-webview.mjs && node .generated/scripts/test-extension-webview-regressions.mjs",
+    "test:webview-service-worker": "npm run ensure:upstream && tsc -p tsconfig.scripts.json && node .generated/scripts/test-webview-service-worker.mjs",
+    "test:webview-overlay": "tsc -p tsconfig.scripts.json && node .generated/scripts/test-webview-overlay.mjs",
+    "check:frontend-extension-scripts": "npm run check:extension-scripts",
+    "build:frontend-extension-scripts": "npm run build:extension-scripts",
+    "build:frontend-web": "npm run build:web",
+    "package:frontend-extension": "npm run package:extension",
+    "test:frontend-static-shell": "npm run test:static-shell",
+    "test:frontend-extension-wallet": "npm run test:extension-wallet",
+    "test:frontend-extension-webview": "npm run test:extension-webview"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.3",
+    "@rollup/browser": "4.62.4",
+    "@types/chrome": "0.1.1",
+    "@types/node": "25.0.0",
+    "acorn": "8.17.0",
+    "es-module-lexer": "2.3.1",
+    "playwright": "1.61.1",
+    "typescript": "5.9.3"
+  }
+}

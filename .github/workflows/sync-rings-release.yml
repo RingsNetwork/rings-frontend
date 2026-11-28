@@ -1,0 +1,132 @@
+# Synchronizes `rings-frontend` with tagged `RingsNetwork/rings` releases (`v*`).
+#
+# Triggered immediately via `repository_dispatch` (`event_type: rings_released`) from
+# `RingsNetwork/rings`'s `auto-release.yml`, every 6 hours as a zero-secret fallback poll,
+# or manually via `workflow_dispatch`.
+#
+# When `secrets.BOT_PR_TOKEN` (a fine-grained PAT or GitHub App token with `contents: write`
+# and `pull_requests: write` on `rings-frontend`) is configured, pushing the sync branch and
+# opening the PR natively triggers `pull_request` CI checks and GitHub Auto-Merge. When falling
+# back to `secrets.GITHUB_TOKEN`, this workflow explicitly dispatches `ci.yml` on the sync
+# branch so CI still runs automatically without manual intervention.
+name: Sync Rings Release
+
+on:
+  repository_dispatch:
+    types:
+      - rings_released
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Rings release tag to sync (e.g. v1.0.0-pre.14). Leave empty to query the latest v* GitHub Release."
+        required: false
+        type: string
+
+env:
+  RUST_TOOLCHAIN: 1.97.0
+  TAPLO_CLI_VERSION: 0.10.0
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: sync-rings-release
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync upstream Rings release tag
+    timeout-minutes: 25
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+        with:
+          token: ${{ secrets.BOT_PR_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Resolve target Rings release tag
+        id: target
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISPATCH_TAG: ${{ github.event.client_payload.tag || '' }}
+          INPUT_TAG: ${{ inputs.tag || '' }}
+        run: |
+          set -euo pipefail
+          tag="${DISPATCH_TAG:-${INPUT_TAG}}"
+          if [ -z "$tag" ]; then
+            tag="$(gh api repos/RingsNetwork/rings/releases --jq '
+              map(select(.draft == false and (.tag_name | startswith("v"))))
+              | first
+              | .tag_name // empty
+            ')"
+          fi
+          if [ -z "$tag" ]; then
+            echo "No v* release found on RingsNetwork/rings." >&2
+            exit 1
+          fi
+          echo "Resolved upstream Rings release tag: $tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Rust toolchain and taplo
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          rustup default "$RUST_TOOLCHAIN"
+
+      - name: Install taplo
+        uses: taiki-e/install-action@e67fa11c4b9316fa714ddf0abed07a0c3143b95b # v2.87.4
+        with:
+          tool: taplo-cli@${{ env.TAPLO_CLI_VERSION }}
+
+      - name: Update Cargo.toml, rings-upstream.json, and Cargo.lock
+        id: sync
+        run: |
+          python3 scripts/sync_rings_release.py \
+            --tag "${{ steps.target.outputs.tag }}" \
+            --github-output "$GITHUB_OUTPUT"
+          if [ -f Cargo.toml ]; then
+            taplo format Cargo.toml taplo.toml
+          fi
+
+      - name: Open or update release sync PR
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.BOT_PR_TOKEN || secrets.GITHUB_TOKEN }}
+          HAS_BOT_TOKEN: ${{ secrets.BOT_PR_TOKEN != '' && 'true' || 'false' }}
+          TAG: ${{ steps.target.outputs.tag }}
+        run: |
+          set -euo pipefail
+          branch="chore/sync-rings-${TAG}"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "$branch"
+          git add Cargo.toml Cargo.lock package.json rings-upstream.json rust-toolchain.toml .github/workflows/
+          if git diff --cached --quiet; then
+            echo "No tracked changes to commit."
+            exit 0
+          fi
+
+          git commit -m "chore(release): sync rings to ${TAG}"
+          git push --force-with-lease origin "$branch"
+
+          existing_pr="$(gh pr list --head "$branch" --base main --json number --jq '.[0].number // empty')"
+          if [ -z "$existing_pr" ]; then
+            pr_url="$(gh pr create \
+              --base main \
+              --head "$branch" \
+              --title "chore(release): sync rings to ${TAG}" \
+              --body "Automated upgrade to [RingsNetwork/rings \`${TAG}\`](https://github.com/RingsNetwork/rings/releases/tag/${TAG}).")"
+            echo "Created PR: $pr_url"
+          else
+            echo "Updated existing PR #${existing_pr}"
+          fi
+
+          gh pr merge "$branch" --auto --squash || echo "Auto-merge is not enabled on repository yet; leaving PR open for green merge."
+
+          if [ "$HAS_BOT_TOKEN" != "true" ]; then
+            echo "BOT_PR_TOKEN not set; explicitly dispatching CI on ${branch}."
+            GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh workflow run ci.yml --ref "$branch"
+          fi

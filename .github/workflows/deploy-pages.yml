@@ -1,0 +1,147 @@
+# Publishes https://rings.rs to GitHub Pages and emits packaged extension & web artifacts:
+# - Browser frontend (`index.html`, Trunk + Yew, `article/` under `/blog/`) at the site root
+# - Upstream `RingsNetwork/rings` documentation (`docs/`, mdBook) under `/docs/`
+# - Upstream `RingsNetwork/rings` papers (`papers/`) under `/papers/`, plus `llms.txt` & `install.sh`
+#
+# During zero-downtime migration (before GitHub Pages workflow source is enabled on this
+# repository), the `build` job always produces and verifies the complete site & extension
+# artifacts, while `deploy` automatically activates as soon as Pages (`build_type: workflow`)
+# is enabled in repository settings.
+name: Deploy site to Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_TOOLCHAIN: 1.97.0
+  WASM_BINDGEN_CLI_VERSION: 0.2.121
+  NODE_VERSION: 20.20.2
+  TRUNK_VERSION: 0.21.14
+  MDBOOK_VERSION: 0.5.4
+
+jobs:
+  build:
+    name: Build site and extension artifacts
+    timeout-minutes: 45
+    runs-on: ubuntu-latest
+    outputs:
+      pages_enabled: ${{ steps.pages_check.outputs.enabled }}
+    steps:
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+
+      - name: Fetch pinned upstream Rings artifacts
+        run: python3 scripts/ensure_upstream_rings.py
+
+      - name: Setup Rust toolchain
+        run: |
+          rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
+          rustup default "$RUST_TOOLCHAIN"
+          rustup target add wasm32-unknown-unknown
+          rustup show
+
+      - name: Cache cargo registry and build artifacts
+        uses: ./.github/actions/rust-cache
+
+      - uses: jetli/wasm-bindgen-action@20b33e20595891ab1a0ed73145d8a21fc96e7c29 # v0.2.0
+        with:
+          version: ${{ env.WASM_BINDGEN_CLI_VERSION }}
+
+      - uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610 # v3
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install extension dependencies and icon renderer
+        run: |
+          npm ci --ignore-scripts
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+
+      - name: Install Trunk and mdBook
+        uses: taiki-e/install-action@e67fa11c4b9316fa714ddf0abed07a0c3143b95b # v2.87.4
+        with:
+          tool: trunk@${{ env.TRUNK_VERSION }},mdbook@${{ env.MDBOOK_VERSION }}
+
+      - name: Build packaged Chrome MV3 extension
+        run: |
+          npm run package:extension
+          (cd dist-extension && zip -qr ../rings-extension.zip .)
+
+      - name: Upload Chrome MV3 extension artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: rings-extension
+          path: rings-extension.zip
+
+      - name: Build frontend web app
+        run: npm run build:web
+
+      - name: Build documentation book into the site
+        run: mdbook build .upstream-rings/docs --dest-dir dist/docs
+
+      - name: Publish llms.txt and install.sh at the site root
+        run: |
+          cp .upstream-rings/llms.txt dist/llms.txt
+          cp .upstream-rings/install.sh dist/install.sh
+
+      - name: Add SPA fallback for path-routed WebView URLs
+        run: cp dist/index.html dist/404.html
+
+      - name: Finish site for search engines and answer engines
+        run: python3 scripts/finish_site.py dist
+
+      - name: Check whether GitHub Pages workflow deployment is enabled
+        id: pages_check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          build_type="$(gh api "repos/${{ github.repository }}/pages" --jq '.build_type // empty' 2>/dev/null || true)"
+          if [ "$build_type" = "workflow" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "GitHub Pages workflow source is not enabled yet (build_type='${build_type}'); skipping live Pages deploy."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Configure Pages
+        if: steps.pages_check.outputs.enabled == 'true'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Upload Pages artifact
+        if: steps.pages_check.outputs.enabled == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: needs.build.outputs.pages_enabled == 'true'
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+
+      - name: Tell IndexNow the pages are new
+        continue-on-error: true
+        run: python3 scripts/indexnow.py

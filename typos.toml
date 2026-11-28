@@ -1,0 +1,25 @@
+[files]
+extend-exclude = [
+    ".upstream-rings/**",
+    ".generated/**",
+    "dist/**",
+    "dist-extension/**",
+    "node_modules/**",
+    "target/**",
+]
+
+[type.rust]
+extend-ignore-re = ["[wW]s", "WS"]
+
+[default.extend-words]
+Brin = "Brin"
+Pease = "Pease"
+Ratatui = "Ratatui"
+Tung = "Tung"
+HELO = "HELO"
+Helo = "Helo"
+helo = "helo"
+
+[default.extend-identifiers]
+SURBs = "SURBs"
+rto_in_ms = "rto_in_ms"

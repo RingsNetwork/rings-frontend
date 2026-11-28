@@ -1,0 +1,26 @@
+# Rust & Trunk build outputs
+/target/
+/dist/
+/dist-extension/
+/dist-e2e/
+
+# Generated TypeScript scripts & cached upstream Rings checkout
+/.generated/
+/.upstream-rings/
+
+# Node & browser test artifacts
+/node_modules/
+/.playwright-cli/
+/output/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Local environment & editor state
+.DS_Store
+.env
+.envrc
+.vscode/
+.claude/
+*.log
