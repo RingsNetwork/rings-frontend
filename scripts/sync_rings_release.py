@@ -97,7 +97,7 @@ def sync_release(tag: str, skip_cargo_update: bool = False) -> bool:
         raise ValueError(f"refusing non-semver release tag {tag!r} (expected vX.Y.Z or vX.Y.Z-pre.N)")
 
     manifest = load_manifest(FRONTEND_ROOT)
-    if manifest["release_tag"] == tag and manifest["site_ref"] == tag:
+    if manifest["release_tag"] == tag:
         print(f"Already synchronized with {tag}")
         return False
 
