@@ -64,6 +64,34 @@ def run_git(args: list[str], cwd: Path) -> None:
     )
 
 
+def normalize_upstream_rist_branding(upstream_dir: Path) -> None:
+    """Ensure upstream `docs/theme/index.hbs` and `llms.txt` use canonical `rist.edu.rs` branding."""
+
+    hbs = upstream_dir / "docs" / "theme" / "index.hbs"
+    if hbs.is_file():
+        raw = hbs.read_text(encoding="utf-8")
+        updated = raw.replace(
+            '<a href="https://rings.edu.rs/">Research Institute for Network Geometry &amp; Security (RINGS)</a>',
+            '<a href="https://rist.edu.rs/">Ryan Institute of Science and Technology (RIST)</a>',
+        ).replace("https://rings.edu.rs/", "https://rist.edu.rs/")
+        if updated != raw:
+            hbs.write_text(updated, encoding="utf-8")
+
+    llms = upstream_dir / "llms.txt"
+    if llms.is_file():
+        raw_l = llms.read_text(encoding="utf-8")
+        updated_l = (
+            raw_l.replace(
+                "[Research Institute for Network Geometry & Security (RINGS)](https://rings.edu.rs/)",
+                "[Ryan Institute of Science and Technology (RIST)](https://rist.edu.rs/)",
+            )
+            .replace("RINGS technical monographs (`RINGS-TR`)", "RIST technical monographs (`RIST-CS`)")
+            .replace("https://rings.edu.rs/", "https://rist.edu.rs/")
+        )
+        if updated_l != raw_l:
+            llms.write_text(updated_l, encoding="utf-8")
+
+
 def ensure_upstream_rings(frontend_root: Path = FRONTEND_ROOT) -> Path:
     """Return a ready upstream `rings` directory matching `RINGS_UPSTREAM_DIR` or `rings-upstream.json`."""
 
@@ -85,6 +113,7 @@ def ensure_upstream_rings(frontend_root: Path = FRONTEND_ROOT) -> Path:
 
     if marker_path.is_file() and sentinel.is_file():
         if marker_path.read_text(encoding="utf-8").strip() == expected_pin:
+            normalize_upstream_rist_branding(cache_dir)
             return cache_dir
 
     if cache_dir.exists():
@@ -108,6 +137,7 @@ def ensure_upstream_rings(frontend_root: Path = FRONTEND_ROOT) -> Path:
     if not sentinel.is_file():
         raise RuntimeError(f"fetched {expected_pin} into {cache_dir}, but {sentinel} is missing")
 
+    normalize_upstream_rist_branding(cache_dir)
     marker_path.write_text(f"{expected_pin}\n", encoding="utf-8")
     return cache_dir
 
