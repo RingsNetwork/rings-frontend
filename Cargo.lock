@@ -2754,8 +2754,8 @@ dependencies = [
 
 [[package]]
 name = "rings-aez"
-version = "1.0.0-pre.13"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.13#b1c672d289d68e9987fee418c9ab5a5dadc2f9f9"
+version = "1.0.0-pre.14"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
 dependencies = [
  "aes",
  "subtle",
@@ -2765,8 +2765,8 @@ dependencies = [
 
 [[package]]
 name = "rings-codec"
-version = "1.0.0-pre.13"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.13#b1c672d289d68e9987fee418c9ab5a5dadc2f9f9"
+version = "1.0.0-pre.14"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
 dependencies = [
  "postcard",
  "serde",
@@ -2774,8 +2774,8 @@ dependencies = [
 
 [[package]]
 name = "rings-core"
-version = "1.0.0-pre.13"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.13#b1c672d289d68e9987fee418c9ab5a5dadc2f9f9"
+version = "1.0.0-pre.14"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
 dependencies = [
  "ark-bls12-381",
  "ark-ec",
@@ -2833,8 +2833,8 @@ dependencies = [
 
 [[package]]
 name = "rings-derive"
-version = "1.0.0-pre.13"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.13#b1c672d289d68e9987fee418c9ab5a5dadc2f9f9"
+version = "1.0.0-pre.14"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2843,7 +2843,7 @@ dependencies = [
 
 [[package]]
 name = "rings-frontend"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "base58",
@@ -2866,8 +2866,8 @@ dependencies = [
 
 [[package]]
 name = "rings-measure"
-version = "1.0.0-pre.13"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.13#b1c672d289d68e9987fee418c9ab5a5dadc2f9f9"
+version = "1.0.0-pre.14"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
 dependencies = [
  "serde",
  "thiserror 1.0.69",
@@ -2875,8 +2875,8 @@ dependencies = [
 
 [[package]]
 name = "rings-network-policy"
-version = "1.0.0-pre.13"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.13#b1c672d289d68e9987fee418c9ab5a5dadc2f9f9"
+version = "1.0.0-pre.14"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
 dependencies = [
  "thiserror 1.0.69",
  "url",
@@ -2884,8 +2884,8 @@ dependencies = [
 
 [[package]]
 name = "rings-node"
-version = "1.0.0-pre.13"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.13#b1c672d289d68e9987fee418c9ab5a5dadc2f9f9"
+version = "1.0.0-pre.14"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
 dependencies = [
  "anyhow",
  "arrayref",
@@ -2895,6 +2895,7 @@ dependencies = [
  "base64 0.13.1",
  "bytes",
  "chacha20",
+ "chacha20poly1305",
  "clap",
  "futures",
  "hkdf",
@@ -2938,8 +2939,8 @@ dependencies = [
 
 [[package]]
 name = "rings-rpc"
-version = "1.0.0-pre.13"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.13#b1c672d289d68e9987fee418c9ab5a5dadc2f9f9"
+version = "1.0.0-pre.14"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
 dependencies = [
  "async-trait",
  "base64 0.13.1",
@@ -2959,8 +2960,8 @@ dependencies = [
 
 [[package]]
 name = "rings-runtime"
-version = "1.0.0-pre.13"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.13#b1c672d289d68e9987fee418c9ab5a5dadc2f9f9"
+version = "1.0.0-pre.14"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
 dependencies = [
  "futures",
  "futures-timer",
@@ -2974,8 +2975,8 @@ dependencies = [
 
 [[package]]
 name = "rings-test-support"
-version = "1.0.0-pre.13"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.13#b1c672d289d68e9987fee418c9ab5a5dadc2f9f9"
+version = "1.0.0-pre.14"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
 dependencies = [
  "futures",
  "rings-core",
@@ -2984,8 +2985,8 @@ dependencies = [
 
 [[package]]
 name = "rings-transport"
-version = "1.0.0-pre.13"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.13#b1c672d289d68e9987fee418c9ab5a5dadc2f9f9"
+version = "1.0.0-pre.14"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
 dependencies = [
  "async-trait",
  "bytes",
@@ -3008,8 +3009,8 @@ dependencies = [
 
 [[package]]
 name = "rings-turn"
-version = "1.0.0-pre.13"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.13#b1c672d289d68e9987fee418c9ab5a5dadc2f9f9"
+version = "1.0.0-pre.14"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
 dependencies = [
  "base58-monero",
  "hex",
@@ -3022,8 +3023,8 @@ dependencies = [
 
 [[package]]
 name = "rings-webview"
-version = "1.0.0-pre.13"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.13#b1c672d289d68e9987fee418c9ab5a5dadc2f9f9"
+version = "1.0.0-pre.14"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
 dependencies = [
  "async-trait",
  "chrono",

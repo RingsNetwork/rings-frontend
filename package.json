@@ -1,10 +1,12 @@
 {
   "name": "@ringsnetwork/rings-frontend",
   "private": true,
-  "collaborators": ["RND <dev@rings.rs>"],
+  "collaborators": [
+    "RND <dev@rings.rs>"
+  ],
   "description": "Rings Network browser console, landing & article site (rings.rs), Onion WebView, and Chrome MV3 extension.",
   "homepage": "https://rings.rs",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "license": "AGPL-3.0-only",
   "repository": {
     "type": "git",
