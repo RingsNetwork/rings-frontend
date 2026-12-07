@@ -28,7 +28,7 @@
          described once, as the landing page; every hash route shares the card. The URLs are
          absolute because a preview is fetched from the sharing site, not from this origin. -->
     <meta name="description" content="Rings is a decentralized P2P and Sphinx onion network: browser tabs and daemons connect directly via WebRTC over a Chord DHT—a browser-native Tor alternative." />
-    <meta name="keywords" content="Rings Network, Rings, decentralized network, P2P, peer-to-peer, structured P2P, browser direct connection, browser-to-browser WebRTC, onion network, Sphinx onion routing, Onion TURN, Kleisli pipelines, TURN, TUI, DNS relay, mail gateway, TUN gateway, CRDT, Tor alternative, Chord DHT, WebAssembly, DID, C FFI" />
+    <meta name="keywords" content="Rings Network, Rings, decentralized network, P2P, peer-to-peer, structured P2P, browser direct connection, browser-to-browser WebRTC, post-quantum cryptography, ML-KEM-768, ML-DSA-44, SLH-DSA, onion network, Sphinx onion routing, Onion TURN, Kleisli pipelines, TURN, TUI, DNS relay, mail gateway, TUN gateway, CRDT, Tor alternative, Chord DHT, WebAssembly, DID, C FFI" />
     <link rel="canonical" href="https://rings.rs/" />
     <link rel="alternate" hreflang="en" href="https://rings.rs/" />
     <link rel="alternate" hreflang="x-default" href="https://rings.rs/" />
@@ -61,14 +61,14 @@
         "name": "Rings Network",
         "alternateName": "Rings",
         "softwareVersion": "1.0.0-pre.13",
-        "description": "Rings is a decentralized, browser-native peer-to-peer and Sphinx onion network giving browser tabs and native daemons direct WebRTC connectivity over a Chord DHT, composable onion circuits, and stateless cryptographic TURN.",
+        "description": "Rings is a decentralized, browser-native peer-to-peer and post-quantum hybrid Sphinx onion network giving browser tabs and native daemons direct WebRTC connectivity over a Chord DHT, composable onion circuits, and stateless hybrid KEM TURN.",
         "url": "https://rings.rs/",
         "codeRepository": "https://github.com/RingsNetwork/rings",
         "license": "https://github.com/RingsNetwork/rings/blob/master/LICENSE",
         "programmingLanguage": "Rust",
         "runtimePlatform": ["WebAssembly", "native", "C FFI"],
         "operatingSystem": ["Linux", "macOS", "Windows", "Browser (WebAssembly)"],
-        "keywords": ["decentralized network", "peer-to-peer", "P2P", "browser direct connection", "browser-to-browser WebRTC", "onion network", "Sphinx onion routing", "Onion TURN", "Kleisli pipelines", "TURN", "TUI", "DNS relay", "mail gateway", "TUN gateway", "CRDT", "Tor alternative", "Chord DHT", "WebAssembly", "DID", "AEZ", "C FFI"],
+        "keywords": ["decentralized network", "peer-to-peer", "P2P", "browser direct connection", "browser-to-browser WebRTC", "post-quantum cryptography", "ML-KEM-768", "ML-DSA-44", "SLH-DSA", "onion network", "Sphinx onion routing", "Onion TURN", "Kleisli pipelines", "TURN", "TUI", "DNS relay", "mail gateway", "TUN gateway", "CRDT", "Tor alternative", "Chord DHT", "WebAssembly", "DID", "AEZ", "C FFI"],
         "isAccessibleForFree": true,
         "publisher": {
           "@type": "Organization",
@@ -126,12 +126,12 @@
             "downloadUrl": "https://github.com/RingsNetwork/rings/releases",
             "description": "Rings is a decentralized P2P and Sphinx onion network: browser tabs and daemons connect directly via WebRTC over a Chord DHT—a browser-native Tor alternative.",
             "featureList": [
-              "Direct browser-to-browser and browser-to-daemon WebRTC datachannels with TURN over TCP",
+              "Direct browser-to-browser and browser-to-daemon WebRTC datachannels with 1-RTT Secp256k1+ML-KEM-768 link encryption and TURN over TCP",
               "Range-proved Chord DHT routing with authenticated CRDT data topics and voluntary Leave",
-              "Sphinx and AEZ v5 multi-hop onion circuits for TCP, UDP, HTTPS, and composable Kleisli invoke pipelines",
-              "Stateless cryptographic TURN server (rings-turn) and DHT-discovered multi-hop Onion TURN (rings-turn-service)",
-              "Interactive terminal dashboard (rings-tui), selective IPv4/TCP TUN gateway, DNS relay, and Mail gateway",
-              "C ABI FFI with Python, Swift, and Kotlin bindings plus Chrome MV3 extension and Onion WebView"
+              "Hybrid KEM-Sphinx and AEZ v5 multi-hop onion circuits for TCP, UDP, HTTPS, and 168 composable Kleisli invoke pipelines",
+              "Stateless hybrid KEM TURN server (rings-turn) and DHT-discovered multi-hop Onion TURN (rings-turn-service)",
+              "Eight DID root signature schemes (secp256k1, EIP-191, BIP-137, P-256, Ed25519, BLS12-381, ML-DSA-44, SLH-DSA-SHA2-128s) with hybrid PQ sessions",
+              "Interactive terminal dashboard (rings-tui), selective IPv4/TCP TUN gateway, DNS relay, Mail gateway, C/Python/Swift/Kotlin FFI, and Chrome MV3 extension"
             ],
             "inLanguage": "en",
             "isAccessibleForFree": true,
@@ -199,7 +199,7 @@
           <div>
             <p class="static-kicker" data-project-content="name">Rings Network</p>
             <h1 id="static-landing-title" data-project-content="tagline">A P2P network for the sovereign age.</h1>
-            <p class="static-lede" data-project-content="introduction">Rings is a decentralized, browser-native peer-to-peer and Sphinx onion network. Browser tabs and native daemons join a unified Chord DHT overlay, authenticate by DID, communicate over direct WebRTC datachannels or multi-hop Onion TURN circuits with zero central data storage, and route TCP, UDP, HTTPS, and composable invoke traffic through multi-hop onion loops.</p>
+            <p class="static-lede" data-project-content="introduction">Rings is a decentralized, browser-native peer-to-peer and post-quantum hybrid Sphinx onion network. Browser tabs and native daemons join a unified Chord DHT overlay, authenticate by DID with hybrid Secp256k1+ML-DSA-44/ML-KEM-768 sessions, communicate over direct WebRTC datachannels or multi-hop Onion TURN circuits with zero central data storage, and route TCP, UDP, HTTPS, and composable invoke traffic through multi-hop onion loops.</p>
             <div class="static-actions" aria-label="Learn about Rings">
               <a class="static-primary-action" href="https://rings.rs/docs/">Read the docs</a>
               <a href="https://rings.rs/blog/">Blog</a>
@@ -216,14 +216,14 @@
               <img src="assets/images/feature-network-background.webp" alt="" width="1484" height="1060" loading="lazy" decoding="async" />
               <div>
                 <h3>Browser-native peers and TURN</h3>
-                <p>Rings runs natively inside browser tabs via WebAssembly and web_sys, and on Linux, macOS, and Windows hosts via the same Rust node stack. Direct WebRTC datachannels carry peer traffic across UDP and TCP TURN traversal, including stateless signature-authenticated TURN and multi-hop Onion TURN over onion::udp.</p>
+                <p>Rings runs natively inside browser tabs via WebAssembly and web_sys, and on Linux, macOS, and Windows hosts via the same Rust node stack. Direct WebRTC datachannels carry peer traffic with 1-RTT Secp256k1+ML-KEM-768 link encryption across UDP and TCP TURN traversal, including stateless hybrid KEM TURN and multi-hop Onion TURN over onion::udp.</p>
               </div>
             </section>
             <section>
               <img src="assets/images/feature-did-identity.webp" alt="" width="1484" height="1060" loading="lazy" decoding="async" />
               <div>
-                <h3>DID identity and cryptography</h3>
-                <p>Rings authenticates peers using decentralized identifiers backed by 6 signature schemes—secp256k1, EIP-191, BIP-137, secp256r1, Ed25519, and BLS12-381—bridging WebCrypto P-256, MetaMask, Phantom, C FFI signers, and JSON-RPC daemons with IndexedDB store persistence.</p>
+                <h3>DID identity and post-quantum crypto</h3>
+                <p>Rings authenticates peers using decentralized identifiers backed by 8 signature schemes (secp256k1, EIP-191, BIP-137, secp256r1, Ed25519, BLS12-381, ML-DSA-44, and SLH-DSA-SHA2-128s) and hybrid post-quantum delegatee sessions (Secp256k1MlDsa44 + Secp256k1MlKem768), bridging WebCrypto P-256, MetaMask, Phantom, C FFI signers, and JSON-RPC daemons with IndexedDB persistence.</p>
               </div>
             </section>
             <section>
@@ -237,7 +237,7 @@
               <img src="assets/images/feature-protocol-runtime.webp" alt="" width="1484" height="1060" loading="lazy" decoding="async" />
               <div>
                 <h3>Protocol and onion runtime</h3>
-                <p>Rings isolates protocols in pure state machines executed by a capability-scoped interpreter shell over a decoupled multi-step transport and LZ4-compressed binary wire protocol, alongside Sphinx/AEZ onion loops serving TCP, UDP, HTTPS, and Kleisli invoke pipelines.</p>
+                <p>Rings isolates protocols in pure state machines executed by a capability-scoped interpreter shell over a decoupled multi-step transport and LZ4-compressed WIRE_VERSION=8 binary wire protocol, alongside hybrid KEM-Sphinx/AEZ onion loops serving TCP, UDP, HTTPS, and 168 Kleisli invoke pipelines.</p>
               </div>
             </section>
           </div>
@@ -246,7 +246,7 @@
         <section class="static-section static-architecture" aria-labelledby="static-architecture-title">
           <p class="static-kicker">Architecture</p>
           <h2 id="static-architecture-title">Applications over protocols, Sphinx onion privacy, Chord, decoupled transport, and DID.</h2>
-          <p>Rings unifies 7 decentralized layers across 18 workspace crates: user applications, namespaced protocols, pure runtime state machines, Sphinx/AEZ onion loops and gateways, Chord DHT routing, decoupled WebRTC/TURN/custom transport with LZ4 wire framing, and DID cryptographic identity.</p>
+          <p>Rings unifies 7 decentralized layers across 20 workspace crates (including rings-algebra and rings-crypto): user applications, namespaced protocols, pure runtime state machines, hybrid KEM-Sphinx/AEZ onion loops and gateways, Chord DHT routing, decoupled WebRTC/TURN/custom transport with 1-RTT PQ link encryption and LZ4 wire framing, and DID post-quantum cryptographic identity.</p>
           <p>Built-in operator and developer tooling includes the rings-tui interactive terminal dashboard, rings-turn and rings-turn-service decentralized TURN servers, selective IPv4/TCP TUN gateway, authoritative &lt;did&gt;.&lt;zone&gt; DNS relay, stateless DID mail gateway, one-line install.sh deployment, C/Python/Swift/Kotlin FFI bindings, and the browser node console plus Chrome MV3 extension with Onion WebView and IndexedDB persistence.</p>
         </section>
       </article>
