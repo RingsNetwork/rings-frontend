@@ -61,10 +61,10 @@ fn features_section() -> Html {
                 <p>{ "Features" }</p>
             </div>
             <div class="landing-feature-grid">
-                { landing_feature("Browser-native peers and TURN", "Runs in browsers through WebAssembly and web_sys, and on native hosts through the same Rust node stack. Direct WebRTC datachannels traverse NATs via UDP/TCP TURN and DHT-discovered multi-hop Onion TURN.", "assets/images/feature-network-background.webp") }
-                { landing_feature("DID identity and cryptography", "Peers are addressed by decentralized identifiers backed by 6 signature schemes—secp256k1, EIP-191, BIP-137, secp256r1, Ed25519, and BLS12-381—across WebCrypto, MetaMask, Phantom, and C FFI signers.", "assets/images/feature-did-identity.webp") }
+                { landing_feature("Browser-native peers and TURN", "Runs in browsers through WebAssembly and web_sys, and on native hosts through the same Rust node stack. Direct WebRTC datachannels carry 1-RTT Secp256k1+ML-KEM-768 link encryption and traverse NATs via UDP/TCP TURN and DHT-discovered multi-hop Onion TURN.", "assets/images/feature-network-background.webp") }
+                { landing_feature("DID identity and post-quantum crypto", "Peers are addressed by decentralized identifiers backed by 8 signature schemes (secp256k1, EIP-191, BIP-137, secp256r1, Ed25519, BLS12-381, ML-DSA-44, and SLH-DSA-SHA2-128s) and hybrid post-quantum delegatee sessions across WebCrypto, MetaMask, Phantom, and C FFI signers.", "assets/images/feature-did-identity.webp") }
                 { landing_feature("Structured peer routing", "A range-proved Chord DHT provides O(log N) finger convergence, non-transitive gap bridging, voluntary Leave handoffs, authenticated CRDT data topics, and network_id isolation.", "assets/images/feature-peer-routing.webp") }
-                { landing_feature("Protocol and onion runtime", "Application protocols run as pure Protocol::step machines under an Interpret capability shell, alongside Sphinx/AEZ onion loops for TCP, UDP, HTTPS, and composable Kleisli invoke pipelines.", "assets/images/feature-protocol-runtime.webp") }
+                { landing_feature("Protocol and onion runtime", "Application protocols run as pure Protocol::step machines under an Interpret capability shell, alongside hybrid KEM-Sphinx/AEZ onion loops for TCP, UDP, HTTPS, and 168 composable Kleisli invoke pipelines.", "assets/images/feature-protocol-runtime.webp") }
             </div>
         </section>
     }
@@ -167,13 +167,13 @@ fn services_section() -> Html {
                 <p>{ "Built-in services" }</p>
                 <h2 id="landing-services-title">{ "Operator tooling, decentralized TURN, and gateways." }</h2>
                 <p class="landing-section-lede">
-                    { "Shipped across the 18 workspace crates to run, inspect, and bridge Rings overlays without central infrastructure." }
+                    { "Shipped across the 20 workspace crates to run, inspect, and bridge Rings overlays without central infrastructure." }
                 </p>
             </div>
             <div class="landing-example-grid">
                 { landing_link_card("rings-tui", "Six-tab terminal dashboard for monitoring peers, sparklines, DHT storage, online/exit registries, and live RPC commands.", Chapter::Tui.href()) }
-                { landing_link_card("TURN & Onion TURN", "Stateless signature-as-password UDP/TCP TURN server (rings-turn) and DHT-discovered multi-hop onion::udp bridge (rings-turn-service).", Chapter::TurnServer.href()) }
-                { landing_link_card("Onion & Kleisli OP", "Guard-closed Sphinx/AEZ loops serving TCP, UDP, and HTTPS exits plus composable typed invoke pipelines such as turn.ticket.", Chapter::Onion.href()) }
+                { landing_link_card("TURN & Onion TURN", "Stateless hybrid KEM (Secp256k1MlKem768) UDP/TCP TURN server (rings-turn) with StatelessTurnTicket and DHT-discovered multi-hop onion::udp bridge (rings-turn-service).", Chapter::TurnServer.href()) }
+                { landing_link_card("Onion & Kleisli OP", "Guard-closed hybrid KEM-Sphinx/AEZ loops (18,580 B header, 2,760 B SURBs) serving TCP, UDP, and HTTPS exits plus 168 typed invoke pipelines such as turn.ticket.", Chapter::Onion.href()) }
                 { landing_link_card("Native TUN gateway", "Selective IPv4/TCP TUN packet gateway bridging captured flows to onion::tcp with privilege separation via gateway-config-unix.", Chapter::NativeGateway.href()) }
                 { landing_link_card("DNS relay", "Authoritative <did>.<zone> AAAA/MX/TXT DNS authority and IPv6 TCP ingress relay with optional PROXY protocol v2.", Chapter::DnsRelay.href()) }
                 { landing_link_card("Mail gateway", "Stateless SMTP-to-DHT mail gateway delivering sealed messages to <did>@<domain> recipients and local IMAP/submission mailboxes.", Chapter::MailGateway.href()) }
@@ -299,41 +299,41 @@ const ARCHITECTURE_LAYERS: [ArchitectureLayer; 7] = [
         index: "04",
         label: "privacy",
         role: "provides anonymous circuits.",
-        title: "Sphinx/AEZ onion loops, exits, and Onion OP",
-        summary: "Client-sealed Sphinx/AEZ v5 loops with zero-idle-cover burst shaping, pinned entry guards, TCP/UDP/HTTPS exits, and Kleisli invoke pipelines.",
-        detail: "The privacy layer builds guard-closed multi-hop onion loops using rings-aez wide-block enciphering. Each hop peels one layer and learns only its immediate predecessor and successor, while exits serve TCP, UDP, and HTTPS traffic, feed Onion TURN and selective TUN/WebView gateways, and execute composable invoke stages.",
+        title: "Hybrid KEM-Sphinx/AEZ onion loops, exits, and Onion OP",
+        summary: "Client-sealed hybrid KEM-Sphinx/AEZ v5 loops (18,580 B header, 2,760 B SURBs) with zero-idle-cover burst shaping, pinned entry guards, TCP/UDP/HTTPS exits, and 168 Kleisli invoke pipelines.",
+        detail: "The privacy layer builds guard-closed multi-hop onion loops using Secp256k1MlKem768 headers and rings-aez wide-block enciphering (with OnionPipelineTerm implementing rings_algebra::Category). Each hop peels one layer and learns only its immediate predecessor and successor, while exits serve TCP, UDP, and HTTPS traffic, feed Onion TURN and selective TUN/WebView gateways, and execute composable invoke stages.",
         surface: "crates/node/src/onion, crates/aez, crates/gateway, crates/webview, crates/network-policy",
-        contract: "Each hop learns only its immediate neighbors; SURB replies return along the guard-closed loop without revealing client identity.",
+        contract: "Each hop learns only its immediate neighbors; compressed-tail SURB replies return along the guard-closed loop without revealing client identity.",
     },
     ArchitectureLayer {
         index: "05",
         label: "overlay",
         role: "routes peer messages.",
-        title: "Chord DHT, authenticated CRDTs, and replay",
-        summary: "Range-proved finger convergence, non-transitive gap bridging, voluntary Leave, authenticated CRDT topics, and replay windows.",
-        detail: "The overlay maps DIDs onto a 160-bit Chord ring with K=4 successor lists, 160 finger slots, non-transitive multi-predecessor & bridged-peer hints, and ack-gated carrier handoff on Leave. Replicated CRDT data topics carry per-writer Merkle provenance, bounded by SlotRoster admission, origin quotas, and group-committed replay windows.",
-        surface: "crates/core, crates/measure, crates/dns-relay, crates/rpc",
+        title: "Chord DHT, authenticated CRDTs, and PQ E2E streams",
+        summary: "Range-proved finger convergence, non-transitive gap bridging, voluntary Leave, authenticated CRDT topics, hybrid PQ E2E streams, and replay windows.",
+        detail: "The overlay maps DIDs onto a 160-bit Chord ring (rings_algebra::AbelianGroup) with K=4 successor lists, 160 finger slots, non-transitive multi-predecessor & bridged-peer hints, and ack-gated carrier handoff on Leave. Replicated CRDT data topics (PartialJoinSemilattice) carry per-writer Merkle provenance, bounded by SlotRoster admission, origin quotas, and group-committed replay windows, alongside hybrid Secp256k1+ML-KEM-768 E2E streams.",
+        surface: "crates/core, crates/algebra, crates/measure, crates/dns-relay, crates/rpc",
         contract: "Routing selects peer paths by cryptographic identifier space with end-to-end DID origin authentication and replay protection.",
     },
     ArchitectureLayer {
         index: "06",
         label: "transport",
         role: "moves data between peers.",
-        title: "decoupled Transport, WebRTC, and LZ4 wire",
-        summary: "Pluggable TransportInterface with 0–8 step handshakes, UDP/TCP TURN, and LZ4-compressed WIRE_VERSION=6 framing.",
-        detail: "Transport is decoupled from rings-core behind TransportInterface and ConnectionInterface traits (supporting WebRTC 0.17.3, browser RTCPeerConnection, dummy simulation, and custom transports via network: { kind, params }). Messages serialize with rings-codec postcard framing, LZ4 static-dictionary compression, delegation-digest leases, and 4 credit-bounded traffic lanes.",
+        title: "decoupled Transport, WebRTC, and PQ wire v8",
+        summary: "Pluggable TransportInterface with 0-8 step handshakes, 1-RTT Secp256k1MlKem768 link confirmation, UDP/TCP TURN, and LZ4-compressed WIRE_VERSION=8 framing.",
+        detail: "Transport is decoupled from rings-core behind TransportInterface and ConnectionInterface traits (supporting WebRTC 0.17.3, browser RTCPeerConnection, dummy simulation, and custom transports via network: { kind, params }). Production links perform 1-RTT Secp256k1MlKem768 key exchange with 32-byte HKDF LinkKemAnswer confirmation and fail-closed link AEAD + hop-MAC over rings-codec postcard framing, LZ4 static-dictionary compression, and 4 credit-bounded traffic lanes.",
         surface: "crates/transport, crates/codec, crates/turn, crates/turn-service, TURN over TCP",
-        contract: "Transport handles connectivity, N-step binary handshakes, and 4-lane credit flow control while higher layers decide what is carried.",
+        contract: "Transport handles connectivity, N-step binary handshakes, confirmed link encryption, and 4-lane credit flow control while higher layers decide what is carried.",
     },
     ArchitectureLayer {
         index: "07",
         label: "identity",
         role: "authenticates peers.",
-        title: "DID plus 6 selectable signature schemes",
-        summary: "Bridges browser wallets, native daemons, TURN credentials, and C FFI hosts with delegated session keys.",
-        detail: "Identity uses DID-addressable keys and time-bounded DelegateeKey sessions supporting 6 signature schemes (secp256k1, EIP-191, BIP-137, secp256r1, Ed25519, BLS12-381) with in-process rotation, ECDH stateless TURN authentication, and unlinkable TURN session tickets.",
-        surface: "crates/core/src/delegation, WebCrypto P-256, MetaMask, Phantom, C FFI signer callbacks",
-        contract: "Peers authenticate as DIDs through delegated session keys across all supported wallet, TURN, and native backends.",
+        title: "DID plus 8 signature schemes and PQ hybrid sessions",
+        summary: "Bridges classical wallets, NIST FIPS 203/204/205 post-quantum keys, TURN credentials, and C FFI hosts through rings-algebra and rings-crypto.",
+        detail: "Identity uses DID-addressable keys and time-bounded hybrid DelegateeKey sessions (hedged Secp256k1MlDsa44 with composite public-key digest binding + Secp256k1MlKem768) supporting 8 root signature schemes (secp256k1, EIP-191, BIP-137, secp256r1, Ed25519, BLS12-381, ML-DSA-44, SLH-DSA-SHA2-128s) with in-process rotation and stateless hybrid KEM TURN tickets.",
+        surface: "crates/algebra, crates/crypto, crates/core/src/delegation, WebCrypto P-256, MetaMask, Phantom, C FFI signer callbacks",
+        contract: "Peers authenticate as DIDs through post-quantum hybrid delegated session keys across all supported wallet, TURN, and native backends.",
     },
 ];
 

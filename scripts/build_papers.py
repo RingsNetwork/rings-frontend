@@ -6,6 +6,7 @@ standard library so CI needs no extra packages or TeX installation. Emits:
 - `<site>/papers/index.html` and `<site>/papers/index.md`
 - `<site>/papers/papers-telemetry.js` (first-party cookie-free read/scroll/preview/download beacon)
 - `<site>/papers/rings/index.html`, `<site>/papers/rings.md`, `<site>/papers/rings.pdf`, `<site>/papers/cites.bib`
+- `<site>/papers/post-quant-rings/index.html`, `<site>/papers/post-quant-rings.md`, `<site>/papers/post-quant-rings.pdf`, `<site>/papers/post-quant-rings.bib`
 - `<site>/papers/dranking/index.html`, `<site>/papers/dranking.md`, `<site>/papers/dranking.pdf`, `<site>/papers/dranking.bib`
 """
 
@@ -104,6 +105,30 @@ PAPER_SPECS: tuple[PaperSpec, ...] = (
             "Stateright Verification",
         ),
         bibtex_key="rings-whitepaper-2026",
+    ),
+    PaperSpec(
+        slug="post-quant-rings",
+        series_badge="Rings 1.0 Post-Quantum Companion",
+        short_title="Post-Quantum Rings",
+        tex_file="post-quant-rings.tex",
+        bib_file="post-quant-rings.bib",
+        pdf_file="post-quant-rings.pdf",
+        download_name="rings-post-quantum-1.0.pdf",
+        published="2026-12-07",
+        updated="2026-12-07",
+        pages=6,
+        roman_sections=False,
+        tags=(
+            "ML-KEM-768",
+            "ML-DSA-44",
+            "SLH-DSA",
+            "Hybrid KEM-Sphinx",
+            "1-RTT Link KEM",
+            "rings-algebra",
+            "rings-crypto",
+            "Stateless TURN",
+        ),
+        bibtex_key="rings-post-quantum-2026",
     ),
     PaperSpec(
         slug="dranking",
@@ -2451,7 +2476,7 @@ def render_papers_hub_html(papers: list[ParsedPaper]) -> str:
 
     title = "Whitepaper & Protocol Papers | Rings Network"
     description = (
-        "Read and download the Rings 1.0 Whitepaper and DRanking 2.0 Specification "
+        "Read and download the Rings 1.0 Whitepaper, Post-Quantum Rings, and DRanking 2.0 Specification "
         "in responsive web typography or PDF on rings.rs."
     )
     cards: list[str] = []
@@ -2530,7 +2555,7 @@ def render_papers_hub_html(papers: list[ParsedPaper]) -> str:
       <section class="papers-hero" aria-labelledby="papers-title">
         <p class="papers-kicker">Rings Network Formal Specifications</p>
         <h1 id="papers-title">Read the Rings protocol papers directly in your browser.</h1>
-        <p>Rings publishes complete algebraic specifications, security proofs, empirical benchmarks, and Stateright finite-state verification models across two companion papers—readable natively on desktop and mobile with full mathematical typesetting or downloadable as typeset PDFs.</p>
+        <p>Rings publishes complete algebraic specifications, post-quantum hybrid designs, security proofs, empirical benchmarks, and Stateright finite-state verification models across its protocol papers, readable natively on desktop and mobile with full mathematical typesetting or downloadable as typeset PDFs.</p>
       </section>
       <section class="papers-grid" aria-label="Protocol papers">
 {cards_joined}
@@ -2544,17 +2569,21 @@ def render_papers_hub_html(papers: list[ParsedPaper]) -> str:
 """
 
 
-def render_paper_reader_html(paper: ParsedPaper, companion: ParsedPaper) -> str:
+def render_paper_reader_html(paper: ParsedPaper, companions: list[ParsedPaper]) -> str:
     """Render `/papers/<slug>/index.html` with Web Full-Text + Embedded PDF switcher and KaTeX."""
 
     page_url = f"{PAPERS_URL}{paper.spec.slug}/"
     pdf_path = f"/papers/{paper.spec.pdf_file}"
     md_path = f"/papers/{paper.spec.slug}.md"
     tex_url = f"https://github.com/RingsNetwork/rings/blob/master/papers/{paper.spec.tex_file}"
-    page_title = f"{paper.spec.short_title} — {paper.title_plain[:34]}… | Rings" if len(paper.title_plain) > 36 else f"{paper.title_plain} | Rings"
+    page_title = f"{paper.spec.short_title} | {paper.title_plain[:34]}… | Rings" if len(paper.title_plain) > 36 else f"{paper.title_plain} | Rings"
     if len(page_title) > 60:
         page_title = f"{paper.spec.short_title} | Rings Network"
     desc = paper.abstract_plain[:155].rsplit(" ", 1)[0] + "…" if len(paper.abstract_plain) > 160 else paper.abstract_plain
+    companion_links_html = "\n".join(
+        f'          <a class="paper-btn" href="/papers/{html.escape(comp.spec.slug)}/">Companion: {html.escape(comp.spec.short_title)} &rarr;</a>'
+        for comp in companions
+    )
 
     toc_items_html = "".join(
         f'<li class="{"toc-sub" if item.level == 3 else "toc-sec"}">'
@@ -2630,7 +2659,7 @@ def render_paper_reader_html(paper: ParsedPaper, companion: ParsedPaper) -> str:
           <button class="paper-btn" type="button" data-paper-cite="{html.escape(paper.spec.slug)}">Cite BibTeX</button>
           <a class="paper-btn" href="{md_path}" data-paper-download="{html.escape(paper.spec.slug)}" data-paper-format="md" data-paper-source="toolbar">Markdown</a>
           <a class="paper-btn" href="{tex_url}" target="_blank" rel="noreferrer">LaTeX</a>
-          <a class="paper-btn" href="/papers/{html.escape(companion.spec.slug)}/">Companion: {html.escape(companion.spec.short_title)} &rarr;</a>
+{companion_links_html}
         </div>
       </div>
 
@@ -2705,9 +2734,10 @@ def render_papers_hub_markdown(papers: list[ParsedPaper]) -> str:
 def finish_papers(site: Path, papers_dir: Path = PAPERS_SOURCE_DIR) -> list[str]:
     """Compile all Rings papers into `<site>/papers/` and return canonical URLs for `sitemap.xml`."""
 
-    if not (papers_dir / "rings.tex").is_file():
+    available_specs = [spec for spec in PAPER_SPECS if (papers_dir / spec.tex_file).is_file()]
+    if not available_specs:
         return []
-    compiled = [compile_paper(spec, papers_dir) for spec in PAPER_SPECS]
+    compiled = [compile_paper(spec, papers_dir) for spec in available_specs]
     out_dir = site / "papers"
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -2716,11 +2746,11 @@ def finish_papers(site: Path, papers_dir: Path = PAPERS_SOURCE_DIR) -> list[str]
     (out_dir / "index.md").write_text(render_papers_hub_markdown(compiled), encoding="utf-8")
 
     urls = [PAPERS_URL]
-    for idx, paper in enumerate(compiled):
-        companion = compiled[1 - idx] if len(compiled) == 2 else compiled[0]
+    for paper in compiled:
+        companions = [other for other in compiled if other.spec.slug != paper.spec.slug]
         sub_dir = out_dir / paper.spec.slug
         sub_dir.mkdir(parents=True, exist_ok=True)
-        (sub_dir / "index.html").write_text(render_paper_reader_html(paper, companion), encoding="utf-8")
+        (sub_dir / "index.html").write_text(render_paper_reader_html(paper, companions), encoding="utf-8")
         (sub_dir / "index.md").write_text(paper.markdown, encoding="utf-8")
         (out_dir / f"{paper.spec.slug}.md").write_text(paper.markdown, encoding="utf-8")
 

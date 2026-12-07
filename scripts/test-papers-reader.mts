@@ -58,9 +58,17 @@ try {
   });
 
   // 1. Verify `/papers/` hub view + stats hydration
+  const hasPostQuantPaper = Boolean(
+    await stat(resolve(distRoot, "papers/post-quant-rings/index.html")).catch(() => null),
+  );
+  const expectedPaperCount = hasPostQuantPaper ? 3 : 2;
   await page.goto(`${running.origin}/papers/`, { waitUntil: "load" });
   await assertNoLatexLeaks(page, "hub");
-  assertEqual(await page.locator(".paper-hub-card").count(), 2, "hub must list both protocol papers");
+  assertEqual(
+    await page.locator(".paper-hub-card").count(),
+    expectedPaperCount,
+    "hub must list all compiled protocol papers",
+  );
   await page.waitForFunction((): boolean => {
     const badge = document.querySelector('[data-paper-stats="rings"]');
     return Boolean(badge && !badge.hasAttribute("hidden") && badge.textContent?.includes("128 reads"));
@@ -143,6 +151,27 @@ try {
     "dranking reader must emit paper_read(mode=web)",
   );
 
+  // 4. Verify `/papers/post-quant-rings/` companion paper reader when present in upstream papers/
+  if (hasPostQuantPaper) {
+    await page.goto(`${running.origin}/papers/post-quant-rings/`, { waitUntil: "load" });
+    await assertNoLatexLeaks(page, "post-quant-rings");
+    assertEqual(
+      await page.locator("article#paper-manuscript h1").count(),
+      1,
+      "post-quant-rings reader must render one h1",
+    );
+    assertAtLeast(
+      await page.locator(".paper-table").count(),
+      1,
+      "post-quant-rings reader must render parameter comparison table",
+    );
+    await waitForBeacon(
+      running.beacons,
+      (b): boolean => b.event === "paper_read" && b.paper === "post-quant-rings" && b.mode === "web",
+      "post-quant-rings reader must emit paper_read(mode=web)",
+    );
+  }
+
   assertEqual(pageErrors.length, 0, `paper reader pages raised browser errors: ${pageErrors.join("; ")}`);
   await context.close();
   console.log(
@@ -207,6 +236,7 @@ async function handleRequest(
         hub: { views: 19 },
         papers: {
           rings: { reads: 128, downloads: 42 },
+          "post-quant-rings": { reads: 32, downloads: 11 },
           dranking: { reads: 64, downloads: 21 },
         },
       }),
