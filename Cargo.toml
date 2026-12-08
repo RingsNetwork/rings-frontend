@@ -1,6 +1,6 @@
 [package]
 name = "rings-frontend"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2021"
 license = "AGPL-3.0-only"
 repository = "https://github.com/RingsNetwork/rings-frontend"
@@ -17,8 +17,8 @@ base64 = "0.22"
 futures = "0.3"
 gloo-timers = { version = "0.3", features = ["futures"] }
 js-sys = "=0.3.98"
-rings-node = { git = "https://github.com/RingsNetwork/rings.git", tag = "v1.0.0-pre.14", default-features = false, features = ["browser"] }
-rings-webview = { git = "https://github.com/RingsNetwork/rings.git", tag = "v1.0.0-pre.14", features = ["browser"] }
+rings-node = { git = "https://github.com/RingsNetwork/rings.git", tag = "v1.0.0-pre.15", default-features = false, features = ["browser"] }
+rings-webview = { git = "https://github.com/RingsNetwork/rings.git", tag = "v1.0.0-pre.15", features = ["browser"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 url = "2"
@@ -40,7 +40,7 @@ web-sys = { version = "=0.3.98", features = [
 yew = { version = "0.21", features = ["csr"] }
 
 [dev-dependencies]
-rings-test-support = { git = "https://github.com/RingsNetwork/rings.git", tag = "v1.0.0-pre.14", features = ["swarm-observer"] }
+rings-test-support = { git = "https://github.com/RingsNetwork/rings.git", tag = "v1.0.0-pre.15", features = ["swarm-observer"] }
 wasm-bindgen-test = "=0.3.71"
 
 # The shipped wasm (rings.rs and the extension package): Trunk selects this profile for
