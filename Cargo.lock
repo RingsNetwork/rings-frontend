@@ -1076,6 +1076,18 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8"
 
 [[package]]
+name = "fips205"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4a5a5dcc490a93ad15deabf0534af8b2b6e9d20e01e8066f6fcba4da7e316100"
+dependencies = [
+ "rand_core 0.6.4",
+ "sha2 0.10.9",
+ "sha3 0.10.9",
+ "zeroize",
+]
+
+[[package]]
 name = "fixed-hash"
 version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1735,6 +1747,7 @@ version = "0.4.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17"
 dependencies = [
+ "ctutils",
  "subtle",
  "typenum",
  "zeroize",
@@ -2033,6 +2046,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "keccak"
+version = "0.1.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cb26cec98cce3a3d96cbb7bced3c4b16e3d13f27ec56dbd62cbc8f39cfb9d653"
+dependencies = [
+ "cpufeatures 0.2.17",
+]
+
+[[package]]
+name = "keccak"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598"
+dependencies = [
+ "cfg-if",
+ "cpufeatures 0.3.1",
+]
+
+[[package]]
+name = "kem"
+version = "0.3.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "01737161ba802849cfd486b5bd209d38ba4943494c249a8126005170c7621edd"
+dependencies = [
+ "crypto-common 0.2.2",
+ "rand_core 0.10.1",
+]
+
+[[package]]
 name = "konst"
 version = "0.2.20"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2160,6 +2202,50 @@ dependencies = [
  "libc",
  "wasi",
  "windows-sys",
+]
+
+[[package]]
+name = "ml-dsa"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6f6d49c3f3f0e10e18ca975ffda66f8da0ec36521c1d911adcbc521bf0743f5c"
+dependencies = [
+ "crypto-common 0.2.2",
+ "ctutils",
+ "hybrid-array",
+ "module-lattice",
+ "pkcs8 0.11.0",
+ "shake",
+ "signature 3.0.0",
+ "zeroize",
+]
+
+[[package]]
+name = "ml-kem"
+version = "0.3.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "84ca78b66f46050d49fa21693ae8adab2081d8101b65d8067316b6b70b64a0d1"
+dependencies = [
+ "hybrid-array",
+ "kem",
+ "module-lattice",
+ "pkcs8 0.11.0",
+ "rand_core 0.10.1",
+ "sha3 0.12.0",
+ "shake",
+ "zeroize",
+]
+
+[[package]]
+name = "module-lattice"
+version = "0.2.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c4a1e412c8ee83a1c678f427806219c49c96b2511b9f07497514f0e43fb26155"
+dependencies = [
+ "ctutils",
+ "hybrid-array",
+ "num-traits",
+ "zeroize",
 ]
 
 [[package]]
@@ -2754,8 +2840,8 @@ dependencies = [
 
 [[package]]
 name = "rings-aez"
-version = "1.0.0-pre.14"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
+version = "1.0.0-pre.17"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.17#cba2f06bd054bb6cc91cba7ede71eaf9c502c7da"
 dependencies = [
  "aes",
  "subtle",
@@ -2764,9 +2850,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "rings-algebra"
+version = "1.0.0-pre.17"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.17#cba2f06bd054bb6cc91cba7ede71eaf9c502c7da"
+
+[[package]]
 name = "rings-codec"
-version = "1.0.0-pre.14"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
+version = "1.0.0-pre.17"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.17#cba2f06bd054bb6cc91cba7ede71eaf9c502c7da"
 dependencies = [
  "postcard",
  "serde",
@@ -2774,40 +2865,30 @@ dependencies = [
 
 [[package]]
 name = "rings-core"
-version = "1.0.0-pre.14"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
+version = "1.0.0-pre.17"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.17#cba2f06bd054bb6cc91cba7ede71eaf9c502c7da"
 dependencies = [
- "ark-bls12-381",
- "ark-ec",
- "ark-ff",
- "ark-serialize",
- "ark-std",
  "async-lock",
  "async-recursion",
  "async-trait",
- "base58",
  "base58-monero",
  "bytes",
  "chacha20poly1305",
- "curve25519-dalek",
- "ecdsa",
- "ed25519-dalek",
- "elliptic-curve",
+ "digest 0.10.7",
  "ethereum-types",
  "event-listener 5.4.2",
  "futures",
  "hex",
  "hkdf",
  "js-sys",
- "k256",
  "libc",
  "lz4_flex",
  "num-bigint",
- "p256",
- "primeorder",
  "rand",
  "rand_hc",
+ "rings-algebra",
  "rings-codec",
+ "rings-crypto",
  "rings-derive",
  "rings-measure",
  "rings-runtime",
@@ -2815,7 +2896,6 @@ dependencies = [
  "serde",
  "serde-wasm-bindgen 0.6.5",
  "serde_json",
- "sha1",
  "sha2 0.11.2",
  "subtle",
  "thiserror 1.0.69",
@@ -2832,9 +2912,49 @@ dependencies = [
 ]
 
 [[package]]
+name = "rings-crypto"
+version = "1.0.0-pre.17"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.17#cba2f06bd054bb6cc91cba7ede71eaf9c502c7da"
+dependencies = [
+ "ark-bls12-381",
+ "ark-ec",
+ "ark-ff",
+ "ark-serialize",
+ "ark-std",
+ "base58",
+ "base58-monero",
+ "chacha20poly1305",
+ "curve25519-dalek",
+ "digest 0.10.7",
+ "ecdsa",
+ "ed25519-dalek",
+ "elliptic-curve",
+ "ethereum-types",
+ "fips205",
+ "getrandom 0.2.17",
+ "hex",
+ "hkdf",
+ "k256",
+ "ml-dsa",
+ "ml-kem",
+ "p256",
+ "primeorder",
+ "rand",
+ "rings-algebra",
+ "rings-codec",
+ "serde",
+ "sha2 0.11.2",
+ "subtle",
+ "thiserror 1.0.69",
+ "tiny-keccak",
+ "tracing",
+ "zeroize",
+]
+
+[[package]]
 name = "rings-derive"
-version = "1.0.0-pre.14"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
+version = "1.0.0-pre.17"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.17#cba2f06bd054bb6cc91cba7ede71eaf9c502c7da"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2843,7 +2963,7 @@ dependencies = [
 
 [[package]]
 name = "rings-frontend"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "async-trait",
  "base58",
@@ -2866,8 +2986,8 @@ dependencies = [
 
 [[package]]
 name = "rings-measure"
-version = "1.0.0-pre.14"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
+version = "1.0.0-pre.17"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.17#cba2f06bd054bb6cc91cba7ede71eaf9c502c7da"
 dependencies = [
  "serde",
  "thiserror 1.0.69",
@@ -2875,8 +2995,8 @@ dependencies = [
 
 [[package]]
 name = "rings-network-policy"
-version = "1.0.0-pre.14"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
+version = "1.0.0-pre.17"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.17#cba2f06bd054bb6cc91cba7ede71eaf9c502c7da"
 dependencies = [
  "thiserror 1.0.69",
  "url",
@@ -2884,8 +3004,8 @@ dependencies = [
 
 [[package]]
 name = "rings-node"
-version = "1.0.0-pre.14"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
+version = "1.0.0-pre.17"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.17#cba2f06bd054bb6cc91cba7ede71eaf9c502c7da"
 dependencies = [
  "anyhow",
  "arrayref",
@@ -2908,6 +3028,7 @@ dependencies = [
  "rand",
  "reqwest",
  "rings-aez",
+ "rings-algebra",
  "rings-codec",
  "rings-core",
  "rings-derive",
@@ -2939,8 +3060,8 @@ dependencies = [
 
 [[package]]
 name = "rings-rpc"
-version = "1.0.0-pre.14"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
+version = "1.0.0-pre.17"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.17#cba2f06bd054bb6cc91cba7ede71eaf9c502c7da"
 dependencies = [
  "async-trait",
  "base64 0.13.1",
@@ -2960,8 +3081,8 @@ dependencies = [
 
 [[package]]
 name = "rings-runtime"
-version = "1.0.0-pre.14"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
+version = "1.0.0-pre.17"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.17#cba2f06bd054bb6cc91cba7ede71eaf9c502c7da"
 dependencies = [
  "futures",
  "futures-timer",
@@ -2975,8 +3096,8 @@ dependencies = [
 
 [[package]]
 name = "rings-test-support"
-version = "1.0.0-pre.14"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
+version = "1.0.0-pre.17"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.17#cba2f06bd054bb6cc91cba7ede71eaf9c502c7da"
 dependencies = [
  "futures",
  "rings-core",
@@ -2985,8 +3106,8 @@ dependencies = [
 
 [[package]]
 name = "rings-transport"
-version = "1.0.0-pre.14"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
+version = "1.0.0-pre.17"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.17#cba2f06bd054bb6cc91cba7ede71eaf9c502c7da"
 dependencies = [
  "async-trait",
  "bytes",
@@ -2994,6 +3115,7 @@ dependencies = [
  "futures-channel",
  "futures-util",
  "js-sys",
+ "lz4_flex",
  "rings-codec",
  "rings-network-policy",
  "rings-runtime",
@@ -3009,22 +3131,26 @@ dependencies = [
 
 [[package]]
 name = "rings-turn"
-version = "1.0.0-pre.14"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
+version = "1.0.0-pre.17"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.17#cba2f06bd054bb6cc91cba7ede71eaf9c502c7da"
 dependencies = [
  "base58-monero",
+ "chacha20poly1305",
  "hex",
+ "hkdf",
+ "rand",
  "rings-codec",
  "rings-core",
  "rings-network-policy",
  "serde",
+ "sha2 0.11.2",
  "zeroize",
 ]
 
 [[package]]
 name = "rings-webview"
-version = "1.0.0-pre.14"
-source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.14#aee2c14035f7abd4fa2fd801c8ca9c9c11858f83"
+version = "1.0.0-pre.17"
+source = "git+https://github.com/RingsNetwork/rings.git?tag=v1.0.0-pre.17#cba2f06bd054bb6cc91cba7ede71eaf9c502c7da"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3257,17 +3383,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "sha1"
-version = "0.10.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a978451301f4db1d02937a4ab3ccce137717b81826e79b7d49ffe3244a13c3b8"
-dependencies = [
- "cfg-if",
- "cpufeatures 0.2.17",
- "digest 0.10.7",
-]
-
-[[package]]
 name = "sha2"
 version = "0.10.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3287,6 +3402,39 @@ dependencies = [
  "cfg-if",
  "cpufeatures 0.3.1",
  "digest 0.11.3",
+]
+
+[[package]]
+name = "sha3"
+version = "0.10.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77fd7028345d415a4034cf8777cd4f8ab1851274233b45f84e3d955502d93874"
+dependencies = [
+ "digest 0.10.7",
+ "keccak 0.1.6",
+ "zeroize",
+]
+
+[[package]]
+name = "sha3"
+version = "0.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bc9bad02c26382724b2d2692c6f179285e4b54eeecd7968f52a50059c3c11759"
+dependencies = [
+ "digest 0.11.3",
+ "keccak 0.2.2",
+ "sponge-cursor",
+]
+
+[[package]]
+name = "shake"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "09057cb2149ad4cbd2da1e26b351f9a4c354219421229c69c3063e6f61947c4a"
+dependencies = [
+ "digest 0.11.3",
+ "keccak 0.2.2",
+ "sponge-cursor",
 ]
 
 [[package]]
@@ -3375,6 +3523,15 @@ checksum = "7ef958a98b9d5da290cfc78946e9f3e61e1e62a18db0d92cac0b83cc161491a9"
 dependencies = [
  "base64ct",
  "der 0.8.3",
+]
+
+[[package]]
+name = "sponge-cursor"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3a0219bd7d979d58245a4f41f695e1ac9f8befdffadd7f61f1bae9e39abc6620"
+dependencies = [
+ "zeroize",
 ]
 
 [[package]]
