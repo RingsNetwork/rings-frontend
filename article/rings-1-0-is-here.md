@@ -1,4 +1,4 @@
-Four years ago, I created Rings Network. At that time, web3 was not falling, and decentralization and privacy still mattered. I decided to create my ideal network. It is fully decentralized, supports all platforms, and all peers are symmetric.
+Four years ago, I wrote down the first line of code of the Rings Network. At that time, web3 was not falling, and decentralization and privacy still mattered. I decided to create my ideal network. It is fully decentralized, supports all platforms, and all peers are symmetric.
 
 Usually, when people say "decentralized network", they mean either a distributed relay network (like Tor, Nostr, or Nym) or a server-side-only decentralized network (like eDonkey, BitTorrent, Bitcoin, or Ethereum). But Rings Network is not "semi-decentralized" like that; it is not a relay or server-side only decentralized; it is symmetric, and all nodes in the network work the same. They have the same role, even if it's a normal web browser.
 
