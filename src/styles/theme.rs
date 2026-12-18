@@ -87,27 +87,40 @@ pub(super) fn append(css: &mut String) {
     responsive::append(css);
 }
 
-/// Appends themed header navigation button and external link rules under `scope`.
+/// Appends themed header navigation rules under `scope`: plain text links rather than
+/// bordered buttons. The current page is marked by ink color and an accent underline;
+/// hover only shifts the text color, so the header carries no boxed chrome.
 fn themed_nav(css: &mut String, scope: &str, theme: Theme) {
     rule(
         css,
         &format!("{scope} .header-nav-button,{scope} .header-external-link"),
         &[
             ("min-height", "34px"),
-            ("border-color", theme.line_strong),
-            ("border-radius", "8px"),
-            ("background", theme.panel),
-            ("color", theme.ink_soft),
+            ("border", "0"),
+            ("border-radius", "0"),
+            ("background", "transparent"),
+            ("color", theme.muted),
             ("box-shadow", "none"),
         ],
     );
     rule(
         css,
-        &format!("{scope} .header-nav-button.active,{scope} .header-nav-button:hover,{scope} .header-external-link:hover"),
+        &format!("{scope} .header-nav-button:hover,{scope} .header-external-link:hover"),
         &[
-            ("border-color", "#231f1e"),
-            ("background", "#231f1e"),
-            ("color", "#fff"),
+            ("background", "transparent"),
+            ("color", theme.accent),
+        ],
+    );
+    rule(
+        css,
+        &format!("{scope} .header-nav-button.active"),
+        &[
+            ("background", "transparent"),
+            ("color", theme.ink),
+            ("text-decoration", "underline"),
+            ("text-decoration-color", theme.accent),
+            ("text-decoration-thickness", "2px"),
+            ("text-underline-offset", "7px"),
         ],
     );
 }

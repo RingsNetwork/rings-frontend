@@ -122,7 +122,8 @@ fn append_header_nav(css: &mut String, theme: Theme) {
         ("display", "grid"),
         ("grid-auto-flow", "column"),
         ("grid-auto-columns", "max-content"),
-        ("gap", "6px"),
+        // Text links need air between them now that no box separates them.
+        ("gap", "22px"),
     ]);
     rule(
         css,
@@ -131,7 +132,7 @@ fn append_header_nav(css: &mut String, theme: Theme) {
             ("box-sizing", "border-box"),
             ("height", "34px"),
             ("min-height", "34px"),
-            ("padding", "0 11px"),
+            ("padding", "0 2px"),
             ("font-family", SERIF_FONT),
             ("font-size", "12px"),
             ("font-weight", "700"),

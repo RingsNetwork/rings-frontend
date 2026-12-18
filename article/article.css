@@ -61,16 +61,16 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
 .rings-brand-text { display: grid; gap: 1px; line-height: 1.1; }
 .rings-brand-text strong { font-size: 0.94rem; color: var(--rings-ink); }
 .rings-brand-text span { font-size: 0.74rem; color: var(--rings-muted); font-weight: 500; }
-.rings-nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rings-nav { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
+/* Plain text links: no border, fill, or radius; the current page is an accent underline. */
 .rings-nav a {
   display: inline-flex;
   height: 34px;
   align-items: center;
-  padding: 0 11px;
-  border: 1px solid var(--rings-line-strong);
-  border-radius: var(--rings-radius);
-  background: var(--rings-panel);
-  color: var(--rings-ink-soft);
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--rings-muted);
   font-family: var(--rings-font);
   font-size: 12px;
   font-weight: 700;
@@ -78,11 +78,16 @@ a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 0.
   text-transform: uppercase;
   text-decoration: none;
 }
-.rings-nav a.active, .rings-nav a:hover {
-  border-color: var(--rings-dark);
-  background: var(--rings-dark);
-  color: #ffffff;
+.rings-nav a:hover {
+  color: var(--rings-accent);
   text-decoration: none;
+}
+.rings-nav a.active {
+  color: var(--rings-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--rings-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
 }
 .blog-shell { max-width: 1080px; margin: 0 auto; padding: 48px 24px 72px; }
 .blog-hero {

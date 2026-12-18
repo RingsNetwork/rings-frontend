@@ -119,15 +119,23 @@ fn append_mid_breakpoint(css: &mut String) {
             (
                 ".app-shell:not(.extension-mode) .landing-header .header-nav-button.active",
                 &[
-                    ("background", "#231f1e"),
-                    ("color", "#fff"),
+                    ("background", "transparent"),
+                    ("color", "#231f1e"),
+                    ("text-decoration", "underline"),
+                    ("text-decoration-color", "#a64b32"),
+                    ("text-decoration-thickness", "2px"),
+                    ("text-underline-offset", "6px"),
                 ][..],
             ),
             (
                 ".app-shell:not(.extension-mode) .landing-header .header-nav-button:hover,.app-shell:not(.extension-mode) .landing-header .header-external-link:hover",
                 &[
-                    ("background", "#231f1e"),
-                    ("color", "#fff"),
+                    ("background", "transparent"),
+                    ("color", "#231f1e"),
+                    ("text-decoration", "underline"),
+                    ("text-decoration-color", "#a64b32"),
+                    ("text-decoration-thickness", "2px"),
+                    ("text-underline-offset", "6px"),
                 ][..],
             ),
             (
@@ -237,8 +245,12 @@ fn append_mobile_navigation(css: &mut String) {
             (
                 ".app-shell:not(.extension-mode) .landing-header .header-nav-button:hover,.app-shell:not(.extension-mode) .landing-header .header-external-link:hover,.app-shell:not(.extension-mode) .landing-header .header-nav-button.active",
                 &[
-                    ("background", "#231f1e"),
-                    ("color", "#fff"),
+                    ("background", "transparent"),
+                    ("color", "#231f1e"),
+                    ("text-decoration", "underline"),
+                    ("text-decoration-color", "#a64b32"),
+                    ("text-decoration-thickness", "2px"),
+                    ("text-underline-offset", "6px"),
                 ][..],
             ),
             (

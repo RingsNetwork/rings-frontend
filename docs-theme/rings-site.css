@@ -96,6 +96,36 @@ html:not(.js) {
     display: none;
 }
 
+/* Plain text links, matching the app shell: no border or fill; the current page is an
+   accent underline and hover only shifts the color. */
+.rings-nav {
+    gap: 22px;
+}
+
+.rings-nav a {
+    padding: 0 2px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--rings-muted);
+}
+
+.rings-nav a:hover {
+    border-color: transparent;
+    background: transparent;
+    color: var(--rings-accent);
+}
+
+.rings-nav a.active {
+    border-color: transparent;
+    background: transparent;
+    color: var(--rings-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--rings-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 7px;
+}
+
 /* Code blocks and the footer keep the warm dark instead of the old cool navy. */
 .content pre,
 .content pre > code,
@@ -145,10 +175,10 @@ html:not(.js) {
         letter-spacing: 0.02em;
     }
 
-    .rings-nav a.active,
-    .rings-nav a:hover {
-        background: #231f1e;
-        color: #ffffff;
+    .rings-nav a.active {
+        background: transparent;
+        color: #231f1e;
+        text-underline-offset: 6px;
     }
 
     /* Keep the last lines of the page and the footer clear of the fixed bar. */
