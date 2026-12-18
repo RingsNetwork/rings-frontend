@@ -54,11 +54,11 @@ fn append_warm_topology_rules(css: &mut String, selector: &str, theme: Theme) {
         ("stroke", "rgba(122, 87, 46, 0.72)"),
     ]);
     rule(css, &format!("{selector} .peer-node.connected"), &[
-        ("fill", "#dff4ed"),
+        ("fill", "#dcedf1"),
         ("stroke", "rgba(15, 118, 110, 0.78)"),
     ]);
     rule(css, &format!("{selector} .local-node"), &[
-        ("fill", "#f6d8d2"),
+        ("fill", "#eed6cc"),
         ("stroke", "rgba(180, 35, 24, 0.72)"),
     ]);
     rule(css, &format!("{selector} .active-node-halo"), &[(

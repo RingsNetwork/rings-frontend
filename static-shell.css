@@ -6,17 +6,17 @@
 
 :root {
   color-scheme: light;
-  --page: #f3ead8;
-  --page-alt: #fbf4e6;
-  --panel: #fffaf0;
-  --panel-alt: #fff6e6;
-  --line: #dfd0b7;
-  --line-strong: #d7c6aa;
-  --ink: #101828;
-  --ink-soft: #344054;
-  --body: #475467;
-  --muted: #736453;
-  --accent: #b42318;
+  --page: #f5efe4;
+  --page-alt: #faf6ee;
+  --panel: #fdfbf7;
+  --panel-alt: #f8f3ea;
+  --line: #e5ddcf;
+  --line-strong: #d8cdbb;
+  --ink: #231f1e;
+  --ink-soft: #3d3634;
+  --body: #554c48;
+  --muted: #73665c;
+  --accent: #a64b32;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Baskerville, "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
 }
 
@@ -71,8 +71,8 @@ body {
   gap: 24px;
   padding: 0 10vw;
   border-bottom: 1px solid var(--line);
-  background: rgba(251, 246, 235, 0.96);
-  box-shadow: 0 1px 0 rgba(17, 24, 39, 0.04);
+  background: rgba(250, 246, 238, 0.96);
+  box-shadow: 0 1px 0 rgba(35, 31, 30, 0.04);
 }
 
 .static-site .static-brand {
@@ -90,7 +90,7 @@ body {
   flex: 0 0 auto;
   place-items: center;
   border-radius: 8px;
-  background: #111827;
+  background: #231f1e;
 }
 
 .static-brand-mark img {
@@ -113,7 +113,7 @@ body {
 }
 
 .static-brand-name span {
-  color: #667085;
+  color: #6f6560;
   font-size: 0.75rem;
   font-weight: 400;
   line-height: 1.15;
@@ -148,8 +148,8 @@ body {
 }
 
 .static-site .static-nav a:hover {
-  border-color: #111827;
-  background: #111827;
+  border-color: #231f1e;
+  background: #231f1e;
   color: #fff;
 }
 
@@ -175,8 +175,8 @@ body {
 .static-hero::before {
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(251, 244, 230, 0.96) 0%, rgba(251, 244, 230, 0.88) 34%, rgba(251, 244, 230, 0.38) 62%, rgba(251, 244, 230, 0.08) 100%),
-    linear-gradient(180deg, rgba(251, 244, 230, 0.18) 0%, rgba(251, 244, 230, 0.08) 62%, rgba(251, 244, 230, 0.7) 100%);
+    linear-gradient(90deg, rgba(250, 246, 238, 0.96) 0%, rgba(250, 246, 238, 0.88) 34%, rgba(250, 246, 238, 0.38) 62%, rgba(250, 246, 238, 0.08) 100%),
+    linear-gradient(180deg, rgba(250, 246, 238, 0.18) 0%, rgba(250, 246, 238, 0.08) 62%, rgba(250, 246, 238, 0.7) 100%);
 }
 
 .static-hero::after {
@@ -233,15 +233,15 @@ body {
 }
 
 .static-site .static-actions a:hover {
-  background: #fff5f4;
+  background: #f8ece6;
   color: var(--accent);
 }
 
 .static-site .static-actions .static-primary-action {
-  border: 1px solid #111827;
-  background: #111827;
+  border: 1px solid #231f1e;
+  background: #231f1e;
   color: #fff;
-  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.16);
+  box-shadow: 0 12px 28px rgba(35, 31, 30, 0.16);
 }
 
 .static-site .static-actions .static-primary-action:hover {
@@ -284,11 +284,11 @@ body {
   grid-template-columns: minmax(220px, 0.92fr) minmax(0, 1fr);
   align-items: stretch;
   gap: 20px;
-  border: 1px solid #ded0bd;
+  border: 1px solid #e5ddcf;
   border-radius: 8px;
   padding: 18px;
-  background: #fbf4e8;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  background: #fdfbf7;
+  box-shadow: 0 1px 2px rgba(35, 31, 30, 0.04);
 }
 
 .static-feature-grid img {
@@ -357,7 +357,7 @@ body {
     border-radius: 999px;
     padding: 9px 14px 9px 34px;
     background: radial-gradient(circle at 18px 50%, var(--accent) 0 4px, transparent 4.5px), var(--panel);
-    box-shadow: 0 10px 24px rgba(17, 24, 39, 0.1);
+    box-shadow: 0 10px 24px rgba(35, 31, 30, 0.1);
     color: var(--muted);
     content: "Loading the interactive node\2026";
     font-size: 0.74rem;
@@ -443,7 +443,7 @@ body {
   }
 
   .static-hero::before {
-    background: linear-gradient(180deg, rgba(251, 244, 230, 0.96) 0%, rgba(251, 244, 230, 0.9) 48%, rgba(251, 244, 230, 0.38) 100%);
+    background: linear-gradient(180deg, rgba(250, 246, 238, 0.96) 0%, rgba(250, 246, 238, 0.9) 48%, rgba(250, 246, 238, 0.38) 100%);
   }
 
   .static-hero h1 {

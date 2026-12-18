@@ -28,6 +28,9 @@ LINK_RE = re.compile(r"\[((?:[^\[\]]|\[[^\]]*\])+)\]\(([^)]+)\)")
 BOLD_RE = re.compile(r"\*\*([^*]+)\*\*")
 ITALIC_RE = re.compile(r"\*([^*]+)\*")
 
+# Number of blog index cards whose covers are fetched eagerly (the ones visible on load).
+EAGER_BLOG_COVERS = 2
+
 
 @dataclass(frozen=True)
 class BlogPost:
@@ -161,8 +164,11 @@ def render_markdown(markdown: str, skip_leading_cover: str | None = None) -> str
                 seen_first_block = True
                 continue
             caption = f"<figcaption>{html.escape(image_match.group(1))}</figcaption>" if alt_text else ""
+            # The figure links to its full-size image so dense diagrams stay readable on
+            # phones, where the inline figure is scaled down to the column width.
             blocks.append(
-                f'<figure class="blog-figure"><img src="{src}" alt="{alt_text}" loading="lazy" decoding="async">{caption}</figure>'
+                f'<figure class="blog-figure"><a class="blog-figure-link" href="{src}" target="_blank" rel="noopener">'
+                f'<img src="{src}" alt="{alt_text}" loading="lazy" decoding="async"></a>{caption}</figure>'
             )
             seen_first_block = True
             continue
@@ -250,7 +256,6 @@ def site_header_html() -> str:
       <nav class="rings-nav" aria-label="Site">
         <a href="https://rings.rs/">Home</a>
         <a href="https://rings.rs/#guide">Guide</a>
-        <a href="https://rings.rs/#node">Node</a>
         <a class="active" href="https://rings.rs/blog/" aria-current="page">Blog</a>
         <a href="https://rings.rs/docs/">Docs</a>
         <a href="https://rings.rs/papers/">Whitepaper</a>
@@ -284,7 +289,6 @@ def site_footer_html() -> str:
             <li><a href="https://github.com/RingsNetwork/rings">GitHub</a></li>
             <li><a href="https://github.com/RingsNetwork/rings/releases">Releases</a></li>
             <li><a href="https://crates.io/crates/rings-node">crates.io</a></li>
-            <li><a href="https://www.npmjs.com/package/@ringsnetwork/rings-node">npm</a></li>
             <li><a href="https://rings.rs/llms.txt">llms.txt</a></li>
           </ul>
         </nav>
@@ -432,8 +436,13 @@ def render_blog_index_html(posts: list[BlogPost]) -> str:
         "multi-hop onion TURN relays, Chord DHT convergence, and algebraic correctness."
     )
     cards: list[str] = []
-    for post in posts:
+    for position, post in enumerate(posts):
         tags_html = "".join(f"<li>{html.escape(tag)}</li>" for tag in post.tags)
+        # Covers above the fold load eagerly; lazy loading there only shows the empty
+        # placeholder first. Covers further down keep lazy loading.
+        cover_loading = 'loading="eager" fetchpriority="high"' if position == 0 else (
+            'loading="eager"' if position < EAGER_BLOG_COVERS else 'loading="lazy"'
+        )
         medium_card_html = (
             f'\n              <span>&middot;</span>\n              <a href="{html.escape(post.medium_url)}" target="_blank" rel="noreferrer">Medium</a>'
             if post.medium_url
@@ -443,7 +452,7 @@ def render_blog_index_html(posts: list[BlogPost]) -> str:
             f"""\
         <article class="blog-card">
           <a class="blog-card-media" href="{html.escape(post.url)}">
-            <img src="{html.escape(post.cover)}" alt="{html.escape(post.title, quote=True)}" loading="lazy" decoding="async">
+            <img src="{html.escape(post.cover)}" alt="{html.escape(post.title, quote=True)}" {cover_loading} decoding="async">
           </a>
           <div class="blog-card-body">
             <div class="blog-meta">
@@ -470,7 +479,7 @@ def render_blog_index_html(posts: list[BlogPost]) -> str:
     <title>{html.escape(title)}</title>
     <meta name="description" content="{html.escape(description, quote=True)}">
     <meta name="robots" content="max-image-preview:large">
-    <meta name="theme-color" content="#fbf4e6">
+    <meta name="theme-color" content="#faf6ee">
     <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -548,7 +557,7 @@ def render_blog_post_html(post: BlogPost, newer: BlogPost | None, older: BlogPos
     <title>{html.escape(page_title)}</title>
     <meta name="description" content="{html.escape(post.summary, quote=True)}">
     <meta name="robots" content="max-image-preview:large">
-    <meta name="theme-color" content="#fbf4e6">
+    <meta name="theme-color" content="#faf6ee">
     <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">

@@ -56,19 +56,22 @@ struct Theme {
     amber: &'static str,
 }
 
-/// Default warm parchment color palette used by the application.
+/// Default warm paper palette. Ink, accent, and teal derive from the logo
+/// (`assets/icons/rings.svg`: #605755 / #bc593f / #0081a1); accent and teal are darkened
+/// until text contrast on `page` is at least 4.5:1, and surfaces are limited to two
+/// page tones plus two panel tones so cards separate without stacked creams.
 const WARM: Theme = Theme {
-    page: "#f3ead8",
-    page_alt: "#fbf4e6",
-    panel: "#fffaf0",
-    panel_alt: "#fff6e6",
-    line: "#dfd0b7",
-    line_strong: "#d7c6aa",
-    ink: "#101828",
-    ink_soft: "#344054",
-    muted: "#736453",
-    accent: "#b42318",
-    teal: "#0f766e",
+    page: "#f5efe4",
+    page_alt: "#faf6ee",
+    panel: "#fdfbf7",
+    panel_alt: "#f8f3ea",
+    line: "#e5ddcf",
+    line_strong: "#d8cdbb",
+    ink: "#231f1e",
+    ink_soft: "#3d3634",
+    muted: "#73665c",
+    accent: "#a64b32",
+    teal: "#006f8b",
     amber: "#8a5a12",
 };
 
@@ -84,36 +87,42 @@ pub(super) fn append(css: &mut String) {
     responsive::append(css);
 }
 
-/// Appends themed header navigation button and external link rules under `scope`.
+/// Appends themed header navigation rules under `scope`: plain text links rather than
+/// bordered buttons. The current page is marked by ink color and an accent underline;
+/// hover only shifts the text color, so the header carries no boxed chrome.
 fn themed_nav(css: &mut String, scope: &str, theme: Theme) {
     rule(
         css,
         &format!("{scope} .header-nav-button,{scope} .header-external-link"),
         &[
             ("min-height", "34px"),
-            ("border-color", theme.line_strong),
-            ("border-radius", "8px"),
-            ("background", theme.panel),
-            ("color", theme.ink_soft),
+            ("border", "0"),
+            ("border-radius", "0"),
+            ("background", "transparent"),
+            ("color", theme.muted),
             ("box-shadow", "none"),
         ],
     );
     rule(
         css,
-        &format!("{scope} .header-nav-button.active,{scope} .header-nav-button:hover,{scope} .header-external-link:hover"),
-        &[
-            ("border-color", "#111827"),
-            ("background", "#111827"),
-            ("color", "#fff"),
-        ],
+        &format!("{scope} .header-nav-button:hover,{scope} .header-external-link:hover"),
+        &[("background", "transparent"), ("color", theme.accent)],
     );
+    rule(css, &format!("{scope} .header-nav-button.active"), &[
+        ("background", "transparent"),
+        ("color", theme.ink),
+        ("text-decoration", "underline"),
+        ("text-decoration-color", theme.accent),
+        ("text-decoration-thickness", "2px"),
+        ("text-underline-offset", "7px"),
+    ]);
 }
 
 /// Returns a `1px solid` CSS border shorthand for a known theme line color.
 fn border(color: &'static str) -> &'static str {
     match color {
-        "#dfd0b7" => "1px solid #dfd0b7",
-        "#d7c6aa" => "1px solid #d7c6aa",
+        "#e5ddcf" => "1px solid #e5ddcf",
+        "#d8cdbb" => "1px solid #d8cdbb",
         _ => "1px solid currentColor",
     }
 }

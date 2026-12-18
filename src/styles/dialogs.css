@@ -16,13 +16,13 @@
   border: 0;
   border-radius: 0;
   padding: 0;
-  background: rgba(17, 24, 39, 0.38);
+  background: rgba(35, 31, 30, 0.38);
   box-shadow: none;
 }
 
 .dialog-backdrop:hover,
 .dialog-backdrop:focus-visible {
-  background: rgba(17, 24, 39, 0.38);
+  background: rgba(35, 31, 30, 0.38);
   border-color: transparent;
   color: transparent;
 }

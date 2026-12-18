@@ -33,8 +33,6 @@ pub(crate) enum ProjectLink {
     Releases,
     /// `rings-node` package page on crates.io.
     CratesIo,
-    /// `@ringsnetwork/rings-node` package page on npm.
-    Npm,
     /// Security model and policy document.
     Security,
     /// Project roadmap document.
@@ -68,7 +66,6 @@ impl ProjectLink {
             Self::ResearchInstitute => "Ryan Institute of Science and Technology (RIST)",
             Self::Releases => "Releases",
             Self::CratesIo => "crates.io",
-            Self::Npm => "npm",
             Self::Security => "Security model",
             Self::Roadmap => "Roadmap",
             Self::Sponsor => "Sponsor",
@@ -88,7 +85,6 @@ impl ProjectLink {
             Self::ResearchInstitute => "https://rist.edu.rs/",
             Self::Releases => "https://github.com/RingsNetwork/rings/releases",
             Self::CratesIo => "https://crates.io/crates/rings-node",
-            Self::Npm => "https://www.npmjs.com/package/@ringsnetwork/rings-node",
             Self::Security => "https://github.com/RingsNetwork/rings/blob/master/SECURITY.md",
             Self::Roadmap => "https://github.com/RingsNetwork/rings/blob/master/ROADMAP.md",
             Self::Sponsor => "https://github.com/sponsors/RingsNetwork",

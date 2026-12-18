@@ -18,7 +18,7 @@ fn append_console_shell(css: &mut String, theme: Theme) {
         ("position", "relative"),
         ("z-index", "10"),
         ("background", theme.page),
-        ("color", "#111827"),
+        ("color", "#231f1e"),
         ("font-family", SERIF_FONT),
     ]);
     rule(css, ".topology-shell::before", &[
@@ -46,7 +46,7 @@ fn append_console_shell(css: &mut String, theme: Theme) {
             ("inset", "0"),
             ("z-index", "0"),
             ("pointer-events", "none"),
-            ("background", "linear-gradient(90deg, rgba(243, 234, 216, 0.88) 0%, rgba(243, 234, 216, 0.66) 42%, rgba(243, 234, 216, 0.28) 100%), linear-gradient(180deg, rgba(251, 244, 230, 0.58) 0%, rgba(243, 234, 216, 0.72) 100%)"),
+            ("background", "linear-gradient(90deg, rgba(243, 234, 216, 0.88) 0%, rgba(243, 234, 216, 0.66) 42%, rgba(243, 234, 216, 0.28) 100%), linear-gradient(180deg, rgba(250, 246, 238, 0.58) 0%, rgba(243, 234, 216, 0.72) 100%)"),
         ],
     );
     rule(
@@ -61,7 +61,7 @@ fn append_console_header(css: &mut String, theme: Theme) {
     rule(css, ".topology-shell .landing-header", &[
         ("width", "calc(100% + 24px)"),
         ("margin", "-12px -12px 0"),
-        ("background", "rgba(251, 244, 230, 0.88)"),
+        ("background", "rgba(250, 246, 238, 0.88)"),
         ("backdrop-filter", "blur(10px)"),
     ]);
     rule(
@@ -136,8 +136,8 @@ fn append_form_controls(css: &mut String, theme: Theme) {
         css,
         ".topology-shell button:not(.header-nav-button):not(.dialog-backdrop):hover",
         &[
-            ("border-color", "#111827"),
-            ("background", "#111827"),
+            ("border-color", "#231f1e"),
+            ("background", "#231f1e"),
             ("color", "#fff"),
         ],
     );
@@ -157,7 +157,7 @@ fn append_form_controls(css: &mut String, theme: Theme) {
             ("border-color", theme.line_strong),
             ("border-radius", "8px"),
             ("background", theme.panel),
-            ("color", "#111827"),
+            ("color", "#231f1e"),
             ("box-shadow", "none"),
         ],
     );
@@ -176,7 +176,7 @@ fn append_surface_controls(css: &mut String, theme: Theme) {
     rule(css, ".topology-shell .surface,.topology-shell .metric,.topology-shell .tool-block,.topology-shell .advanced-settings,.topology-shell .control-sidebar,.topology-shell .sidebar-command-panel,.topology-shell .rail-card,.topology-shell .sidebar-section,.topology-shell .empty-state,.topology-shell .list-item,.topology-shell .segmented,.topology-shell .sdp-step", &[("border-color", theme.line), ("background", theme.panel), ("box-shadow", "none")]);
     rule(css, ".topology-shell .control-sidebar", &[(
         "background",
-        "linear-gradient(180deg, rgba(255, 250, 240, 0.98), rgba(255, 246, 230, 0.96)), #fffaf0",
+        "linear-gradient(180deg, rgba(255, 250, 240, 0.98), rgba(255, 246, 230, 0.96)), #fdfbf7",
     )]);
     rule(css, ".topology-shell .control-sidebar.collapsed", &[
         ("border-color", theme.line_strong),
@@ -185,7 +185,7 @@ fn append_surface_controls(css: &mut String, theme: Theme) {
     rule(css, ".topology-shell .sidebar-toggle,.topology-shell .control-sidebar.collapsed .sidebar-toggle", &[("border-color", theme.line_strong), ("background", theme.panel_alt), ("color", "#5f5140"), ("box-shadow", "none")]);
     rule(css, ".topology-shell .sidebar-toggle:hover", &[
         ("border-color", theme.accent),
-        ("background", "#fff5f4"),
+        ("background", "#f8ece6"),
         ("color", theme.accent),
     ]);
     rule(css, ".topology-shell .sidebar-toggle-icon,.topology-shell .control-sidebar.collapsed .sidebar-toggle-label,.topology-shell .advanced-settings summary,.topology-shell .copy-button,.topology-shell .sdp-copy,.topology-shell .rail-copy,.topology-shell .rail-did", &[("color", theme.accent)]);
@@ -196,7 +196,7 @@ fn append_surface_controls(css: &mut String, theme: Theme) {
         ".topology-shell .status,.topology-shell .signal-card p",
         &[("color", theme.amber)],
     );
-    rule(css, ".topology-shell .metric strong,.topology-shell .identity-value code,.topology-shell .link-meta strong,.topology-shell .rail-row strong,.topology-shell .rail-did,.topology-shell .signal-card p", &[("color", "#111827")]);
+    rule(css, ".topology-shell .metric strong,.topology-shell .identity-value code,.topology-shell .link-meta strong,.topology-shell .rail-row strong,.topology-shell .rail-did,.topology-shell .signal-card p", &[("color", "#231f1e")]);
 }
 
 /// Appends workspace tab, segmented control, and topology add-button rules.
@@ -211,8 +211,8 @@ fn append_workspace_controls(css: &mut String, theme: Theme) {
         css,
         ".topology-shell .workspace-tab:hover,.topology-shell .workspace-tab.active",
         &[
-            ("border-color", "#111827"),
-            ("background", "#111827"),
+            ("border-color", "#231f1e"),
+            ("background", "#231f1e"),
             ("color", "#fff"),
             ("box-shadow", "none"),
         ],
@@ -221,7 +221,7 @@ fn append_workspace_controls(css: &mut String, theme: Theme) {
     rule(css, ".topology-shell .header-tags span,.topology-shell .rail-state,.topology-shell .payload-state", &[("border-color", theme.line), ("background", theme.panel_alt), ("color", "#5f5140")]);
     rule(css, ".topology-shell .rail-state.ready", &[
         ("border-color", "rgba(15, 118, 110, 0.24)"),
-        ("background", "#dff4ed"),
+        ("background", "#dcedf1"),
         ("color", theme.teal),
     ]);
     rule(css, ".topology-shell .segment", &[("color", "#5f5140")]);
@@ -229,17 +229,17 @@ fn append_workspace_controls(css: &mut String, theme: Theme) {
         css,
         ".topology-shell .segment:hover,.topology-shell .segment.active",
         &[
-            ("background", "#f6d8d2"),
+            ("background", "#eed6cc"),
             ("color", theme.accent),
             ("box-shadow", "none"),
         ],
     );
     rule(css, ".topology-shell .payload-output textarea", &[
         ("background", theme.panel),
-        ("color", "#111827"),
+        ("color", "#231f1e"),
     ]);
-    rule(css, ".topology-shell .topology-add-button", &[("border-color", theme.line_strong), ("background", "radial-gradient(circle at 50% 42%, rgba(180, 35, 24, 0.12), rgba(15, 118, 110, 0.08) 58%, rgba(255, 250, 240, 0.92)), #fff6e6"), ("box-shadow", "0 12px 24px rgba(112, 84, 48, 0.14)"), ("color", theme.accent)]);
-    rule(css, ".topology-shell .topology-add-button:hover", &[("border-color", theme.accent), ("background", "radial-gradient(circle at 50% 42%, rgba(180, 35, 24, 0.16), rgba(15, 118, 110, 0.1) 58%, rgba(255, 250, 240, 0.94)), #fff6e6"), ("color", theme.accent)]);
+    rule(css, ".topology-shell .topology-add-button", &[("border-color", theme.line_strong), ("background", "radial-gradient(circle at 50% 42%, rgba(180, 35, 24, 0.12), rgba(15, 118, 110, 0.08) 58%, rgba(255, 250, 240, 0.92)), #f8f3ea"), ("box-shadow", "0 12px 24px rgba(112, 84, 48, 0.14)"), ("color", theme.accent)]);
+    rule(css, ".topology-shell .topology-add-button:hover", &[("border-color", theme.accent), ("background", "radial-gradient(circle at 50% 42%, rgba(180, 35, 24, 0.16), rgba(15, 118, 110, 0.1) 58%, rgba(255, 250, 240, 0.94)), #f8f3ea"), ("color", theme.accent)]);
 }
 
 /// Appends fixed bottom action-tab bar rules for extension mode.
@@ -256,7 +256,7 @@ fn append_extension_tabs(css: &mut String, theme: Theme) {
         ("padding", "6px"),
         ("border", border(theme.line_strong)),
         ("border-radius", "16px"),
-        ("background", "rgba(251, 244, 230, 0.9)"),
+        ("background", "rgba(250, 246, 238, 0.9)"),
         ("backdrop-filter", "none"),
         ("box-shadow", "0 12px 32px rgba(112, 84, 48, 0.18)"),
     ]);

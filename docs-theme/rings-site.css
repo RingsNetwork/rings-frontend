@@ -1,0 +1,196 @@
+/*
+ * rings.rs site overrides for the upstream documentation book.
+ *
+ * `scripts/ensure_upstream_rings.py` copies this file into the pinned upstream checkout
+ * (`.upstream-rings/docs/theme/rings-site.css`), appends it to `additional-css`, and pins
+ * `preferred-dark-theme` to `light`, so it loads after upstream `theme/rings.css` and wins.
+ *
+ * Invariants:
+ * - The book is always light: `.navy` (mdBook's preferred dark name) and every built-in theme
+ *   resolve to the same warm palette, so a system dark preference or a stale theme choice in
+ *   localStorage can never flip the docs into the old slate theme.
+ * - The palette is the frontend's logo-derived one (`src/styles/theme.rs` `WARM`): paper
+ *   #f5efe4, panel #fdfbf7, warm ink #231f1e, rust accent #a64b32 (logo #bc593f darkened
+ *   for >= 4.5:1 text contrast).
+ * - The site nav matches the app shell: the same five links (Node is entered from the
+ *   landing page), and a fixed bottom bar on narrow viewports instead of disappearing.
+ */
+
+:root,
+.light,
+.navy,
+.coal,
+.ayu,
+.rust,
+html:not(.js) {
+    --bg: #faf6ee;
+    --fg: #231f1e;
+
+    --sidebar-bg: #f5efe4;
+    --sidebar-fg: #3d3634;
+    --sidebar-non-existant: #a89e96;
+    --sidebar-active: #a64b32;
+    --sidebar-spacer: #e5ddcf;
+
+    --scrollbar: #bdb2a2;
+
+    --icons: #73665c;
+    --icons-hover: #231f1e;
+
+    --links: #a64b32;
+
+    --inline-code-color: #8a5a12;
+
+    --theme-popup-bg: #fdfbf7;
+    --theme-popup-border: #d8cdbb;
+    --theme-hover: #f5efe4;
+
+    --quote-bg: #f8f3ea;
+    --quote-border: #e5ddcf;
+
+    --warning-border: #8a5a12;
+
+    --table-border-color: #e5ddcf;
+    --table-header-bg: #f5efe4;
+    --table-alternate-bg: #f8f3ea;
+
+    --searchbar-border-color: #d8cdbb;
+    --searchbar-bg: #fdfbf7;
+    --searchbar-fg: #231f1e;
+    --searchbar-shadow-color: #d8cdbb;
+    --searchresults-header-fg: #73665c;
+    --searchresults-border-color: #d8cdbb;
+    --searchresults-li-bg: #f8f3ea;
+    --search-mark-bg: #f1d9a8;
+
+    --color-scheme: light;
+
+    --footnote-highlight: #a64b32;
+    --overlay-bg: rgba(35, 31, 30, 0.35);
+    --sidebar-header-border-color: #a64b32;
+
+    --rings-page: #f5efe4;
+    --rings-panel: #fdfbf7;
+    --rings-panel-alt: #f8f3ea;
+    --rings-line: #e5ddcf;
+    --rings-line-strong: #d8cdbb;
+    --rings-ink: #231f1e;
+    --rings-ink-soft: #3d3634;
+    --rings-muted: #73665c;
+    --rings-body: #3d3634;
+    --rings-accent: #a64b32;
+    --rings-dark: #231f1e;
+    --rings-mark-fg: #ffffff;
+
+    color-scheme: light;
+}
+
+/* A single fixed theme makes the picker a dead control. */
+#mdbook-theme-toggle,
+#mdbook-theme-list {
+    display: none !important;
+}
+
+/* Same five site links as the app shell header. */
+.rings-nav a[href$="/#node"] {
+    display: none;
+}
+
+/* Plain text links, matching the app shell: no border or fill; the current page is an
+   accent underline and hover only shifts the color. */
+.rings-nav {
+    gap: 22px;
+}
+
+.rings-nav a {
+    padding: 0 2px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--rings-muted);
+}
+
+.rings-nav a:hover {
+    border-color: transparent;
+    background: transparent;
+    color: var(--rings-accent);
+}
+
+.rings-nav a.active {
+    border-color: transparent;
+    background: transparent;
+    color: var(--rings-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--rings-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 7px;
+}
+
+/* Code blocks and the footer keep the warm dark instead of the old cool navy. */
+.content pre,
+.content pre > code,
+.content pre > code.hljs {
+    background: #231f1e;
+    color: #f4efe9;
+}
+
+.rings-footer {
+    background: #231f1e;
+}
+
+/* Status glyphs in comparison tables read as UI emoji; tone them to text weight. */
+.content table td {
+    font-variant-emoji: text;
+}
+
+@media only screen and (max-width: 860px) {
+    /* Narrow viewports: the site nav becomes the same fixed bottom bar the app shell uses,
+       rather than vanishing and stranding readers inside the book. */
+    .rings-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 90;
+        /* Content-sized items so the ten-letter WHITEPAPER label is not squeezed. */
+        display: flex;
+        justify-content: space-between;
+        gap: 2px;
+        margin: 0;
+        padding: 8px 4% calc(8px + env(safe-area-inset-bottom));
+        border-top: 1px solid #d8cdbb;
+        background: #faf6ee;
+    }
+
+    .rings-nav a {
+        width: auto;
+        min-width: 0;
+        height: 42px;
+        justify-content: center;
+        padding: 0 9px;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        font-size: 10px;
+        letter-spacing: 0.02em;
+    }
+
+    .rings-nav a.active {
+        background: transparent;
+        color: #231f1e;
+        text-underline-offset: 6px;
+    }
+
+    /* Keep the last lines of the page and the footer clear of the fixed bar. */
+    .rings-footer {
+        padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+
+    /* Wide tables scroll inside their own box instead of pushing past the column. */
+    .content table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}

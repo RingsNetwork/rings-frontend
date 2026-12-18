@@ -34,12 +34,12 @@ fn append_document_shell(css: &mut String, theme: Theme) {
         ("grid-template-columns", "minmax(0, 1fr)"),
         ("gap", "52px"),
         ("padding", "0 10% 64px"),
-        ("color", "#111827"),
+        ("color", "#231f1e"),
         ("font-family", SERIF_FONT),
     ]);
     rule(css, ".landing-page", &[(
         "background",
-        "linear-gradient(180deg, #fbf4e6 0, #fbf4e6 620px, #f3ead8 620px), #f3ead8",
+        "linear-gradient(180deg, #faf6ee 0, #faf6ee 620px, #f5efe4 620px), #f5efe4",
     )]);
 }
 
@@ -66,7 +66,7 @@ fn append_hero(css: &mut String, theme: Theme) {
             ("inset", "0"),
             ("z-index", "1"),
             ("pointer-events", "none"),
-            ("background", "linear-gradient(90deg, rgba(251, 244, 230, 0.96) 0%, rgba(251, 244, 230, 0.88) 34%, rgba(251, 244, 230, 0.38) 62%, rgba(251, 244, 230, 0.08) 100%), linear-gradient(180deg, rgba(251, 244, 230, 0.18) 0%, rgba(251, 244, 230, 0.08) 62%, rgba(251, 244, 230, 0.7) 100%)"),
+            ("background", "linear-gradient(90deg, rgba(250, 246, 238, 0.96) 0%, rgba(250, 246, 238, 0.88) 34%, rgba(250, 246, 238, 0.38) 62%, rgba(250, 246, 238, 0.08) 100%), linear-gradient(180deg, rgba(250, 246, 238, 0.18) 0%, rgba(250, 246, 238, 0.08) 62%, rgba(250, 246, 238, 0.7) 100%)"),
         ],
     );
     rule(css, ".landing-hero::after", &[
@@ -115,7 +115,7 @@ fn append_hero(css: &mut String, theme: Theme) {
     rule(css, ".landing-lede", &[
         ("max-width", "640px"),
         ("margin", "0"),
-        ("color", "#344054"),
+        ("color", "#3d3634"),
         ("font-size", "1.08rem"),
         ("line-height", "1.72"),
     ]);
@@ -144,14 +144,14 @@ fn append_landing_actions(css: &mut String, theme: Theme) {
         ("text-transform", "uppercase"),
     ]);
     rule(css, ".landing-primary-action", &[
-        ("border", "1px solid #111827"),
-        ("background", "#111827"),
+        ("border", "1px solid #231f1e"),
+        ("background", "#231f1e"),
         ("color", "#fff"),
-        ("box-shadow", "0 12px 28px rgba(17, 24, 39, 0.16)"),
+        ("box-shadow", "0 12px 28px rgba(35, 31, 30, 0.16)"),
     ]);
     rule(css, ".landing-primary-action:hover", &[
-        ("border-color", "#344054"),
-        ("background", "#344054"),
+        ("border-color", "#3d3634"),
+        ("background", "#3d3634"),
         ("color", "#fff"),
     ]);
     rule(css, ".landing-secondary-action", &[
@@ -161,7 +161,7 @@ fn append_landing_actions(css: &mut String, theme: Theme) {
     ]);
     rule(css, ".landing-secondary-action:hover", &[
         ("border-color", theme.accent),
-        ("background", "#fff5f4"),
+        ("background", "#f8ece6"),
         ("color", theme.accent),
     ]);
 }
@@ -202,7 +202,7 @@ fn append_section_shell(css: &mut String, theme: Theme) {
         ".landing-section-lede,.landing-section-heading .landing-section-lede",
         &[
             ("margin", "0"),
-            ("color", "#475467"),
+            ("color", "#554c48"),
             ("font-size", "1rem"),
             ("line-height", "1.7"),
         ],
@@ -229,7 +229,7 @@ fn append_feature_cards(css: &mut String, theme: Theme) {
             ("background", theme.panel),
             ("color", theme.ink_soft),
             ("text-decoration", "none"),
-            ("box-shadow", "0 1px 2px rgba(16, 24, 40, 0.04)"),
+            ("box-shadow", "0 1px 2px rgba(35, 31, 30, 0.04)"),
         ],
     );
     rule(css, ".landing-feature-card", &[
@@ -240,8 +240,8 @@ fn append_feature_cards(css: &mut String, theme: Theme) {
         ("align-items", "stretch"),
         ("min-height", "248px"),
         ("gap", "20px"),
-        ("border-color", "#ded0bd"),
-        ("background", "#fbf4e8"),
+        ("border-color", "#e5ddcf"),
+        ("background", "#fdfbf7"),
     ]);
     rule(css, ".landing-feature-copy", &[
         ("display", "grid"),
@@ -276,7 +276,7 @@ fn append_feature_cards(css: &mut String, theme: Theme) {
         ".landing-feature-card p,.landing-example-card p,.guide-card p,.guide-step p,.landing-layer p,.landing-layer-detail>p",
         &[
             ("margin", "0"),
-            ("color", "#475467"),
+            ("color", "#554c48"),
             ("font-size", "0.92rem"),
             ("line-height", "1.62"),
         ],
@@ -347,7 +347,7 @@ fn append_layer_stack(css: &mut String, theme: Theme) {
         ("overflow", "hidden"),
         ("border", border(theme.line_strong)),
         ("border-radius", "6px"),
-        ("background", "#fbf4e8"),
+        ("background", "#fdfbf7"),
     ]);
 }
 
@@ -379,7 +379,7 @@ fn append_layer_button(css: &mut String, theme: Theme) {
     rule(css, ".landing-layer:last-child", &[("border-bottom", "0")]);
     rule(css, ".landing-layer:hover,.landing-layer.active", &[
         ("border-left-color", theme.accent),
-        ("background", "#fffaf0"),
+        ("background", "#fdfbf7"),
         ("color", theme.ink_soft),
     ]);
     rule(
@@ -455,7 +455,7 @@ fn append_layer_detail_text(css: &mut String, theme: Theme) {
 fn append_layer_detail_card(css: &mut String, theme: Theme) {
     rule(css, ".landing-layer-detail-section p", &[
         ("margin", "0"),
-        ("color", "#475467"),
+        ("color", "#554c48"),
         ("font-size", "0.95rem"),
         ("line-height", "1.68"),
     ]);
@@ -475,10 +475,10 @@ fn append_layer_detail_card(css: &mut String, theme: Theme) {
         ("gap", "20px"),
         ("min-height", "438px"),
         ("border", border(theme.line_strong)),
-        ("border-left", "3px solid #b42318"),
+        ("border-left", "3px solid #a64b32"),
         ("border-radius", "6px"),
         ("padding", "26px 28px"),
-        ("background", "#fffaf0"),
+        ("background", "#fdfbf7"),
         ("box-shadow", "none"),
     ]);
     rule(css, ".landing-layer-detail-heading", &[
@@ -494,7 +494,7 @@ fn append_layer_detail_card(css: &mut String, theme: Theme) {
         ("place-items", "center"),
         ("border", border(theme.line_strong)),
         ("border-radius", "4px"),
-        ("background", "#fbf4e8"),
+        ("background", "#fdfbf7"),
         ("color", theme.accent),
         ("font-family", MONO_FONT),
         ("font-size", "0.82rem"),
@@ -530,11 +530,11 @@ fn append_landing_code(css: &mut String) {
         ("min-width", "0"),
         ("overflow", "auto"),
         ("margin", "0"),
-        ("border", "1px solid #1f2937"),
+        ("border", "1px solid #3a3331"),
         ("border-radius", "8px"),
         ("padding", "18px"),
-        ("background", "#101828"),
-        ("color", "#f2f4f7"),
+        ("background", "#231f1e"),
+        ("color", "#f4efe9"),
         ("font-family", MONO_FONT),
         ("font-size", "0.82rem"),
         ("line-height", "1.65"),
@@ -559,7 +559,7 @@ fn append_final_callout(css: &mut String, theme: Theme) {
         ("gap", "8px"),
     ]);
     rule(css, ".landing-final span", &[
-        ("color", "#475467"),
+        ("color", "#554c48"),
         ("font-size", "0.98rem"),
         ("line-height", "1.6"),
     ]);
