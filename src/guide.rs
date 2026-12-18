@@ -131,10 +131,11 @@ const RUNTIMES: [Runtime; 4] = [
     Runtime {
         label: "Browser",
         title: "Wasm node",
-        body: "The same node compiled to WebAssembly. Run it in the hosted console on this site, or build it from source with cargo and wasm-bindgen and drive it from JavaScript in your own page.",
+        body: "The same node compiled to WebAssembly. Run it in the hosted console on this site, or grab the prebuilt wasm32 tarball from GitHub Releases and drive it from JavaScript in your own page.",
         links: &[
             SiteLink::Page(ShellPage::Console),
             SiteLink::Chapter(Chapter::BuildForWasm),
+            SiteLink::Project(ProjectLink::Releases),
         ],
     },
     Runtime {
@@ -211,17 +212,13 @@ const STEPS: [Step; 3] = [
     Step {
         index: "02",
         title: "Start a browser node",
-        summary: "Build the Wasm node from source, import the generated module, construct a provider from your account and a signer, start listening, and join through a seed node's HTTP endpoint.",
+        summary: "Download the prebuilt wasm32 tarball from GitHub Releases, import the module, construct a provider from your account and a signer, start listening, and join through a seed node's HTTP endpoint.",
         code: concat!(
-            "# build the browser node from source\n",
-            "cargo build -p rings-node --lib --release \\\n",
-            "  --target wasm32-unknown-unknown \\\n",
-            "  --no-default-features --features browser\n",
-            "wasm-bindgen --out-dir pkg --target web \\\n",
-            "  target/wasm32-unknown-unknown/release/rings_node.wasm\n",
+            "# unpack rings-<tag>-wasm32-unknown-unknown.tgz from GitHub Releases\n",
+            "tar -xzf rings-<tag>-wasm32-unknown-unknown.tgz\n",
             "\n",
             "// in your page\n",
-            "import init, { Provider } from \"./pkg/rings_node.js\";\n",
+            "import init, { Provider } from \"./package/dist/rings_node.js\";\n",
             "\n",
             "await init();\n",
             "const provider = await new Provider(\n",
