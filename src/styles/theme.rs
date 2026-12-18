@@ -106,23 +106,16 @@ fn themed_nav(css: &mut String, scope: &str, theme: Theme) {
     rule(
         css,
         &format!("{scope} .header-nav-button:hover,{scope} .header-external-link:hover"),
-        &[
-            ("background", "transparent"),
-            ("color", theme.accent),
-        ],
+        &[("background", "transparent"), ("color", theme.accent)],
     );
-    rule(
-        css,
-        &format!("{scope} .header-nav-button.active"),
-        &[
-            ("background", "transparent"),
-            ("color", theme.ink),
-            ("text-decoration", "underline"),
-            ("text-decoration-color", theme.accent),
-            ("text-decoration-thickness", "2px"),
-            ("text-underline-offset", "7px"),
-        ],
-    );
+    rule(css, &format!("{scope} .header-nav-button.active"), &[
+        ("background", "transparent"),
+        ("color", theme.ink),
+        ("text-decoration", "underline"),
+        ("text-decoration-color", theme.accent),
+        ("text-decoration-thickness", "2px"),
+        ("text-underline-offset", "7px"),
+    ]);
 }
 
 /// Returns a `1px solid` CSS border shorthand for a known theme line color.
