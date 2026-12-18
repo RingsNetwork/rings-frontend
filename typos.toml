@@ -23,3 +23,6 @@ helo = "helo"
 [default.extend-identifiers]
 SURBs = "SURBs"
 rto_in_ms = "rto_in_ms"
+# mdBook's own (misspelled) theme variable, overridden in docs-theme/rings-site.css.
+sidebar-non-existant = "sidebar-non-existant"
+existant = "existant"
