@@ -96,7 +96,6 @@ const COLUMNS: [Column; 3] = [
             SiteLink::Project(ProjectLink::Repository),
             SiteLink::Project(ProjectLink::Releases),
             SiteLink::Project(ProjectLink::CratesIo),
-            SiteLink::Project(ProjectLink::Npm),
             SiteLink::Project(ProjectLink::LlmsTxt),
         ],
     },

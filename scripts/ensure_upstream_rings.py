@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -110,6 +111,14 @@ def apply_site_docs_theme(upstream_dir: Path, frontend_root: Path = FRONTEND_ROO
         return
 
     shutil.copyfile(source, theme_dir / SITE_DOCS_CSS)
+
+    # The npm package is no longer maintained, so the upstream footer's npm link is dropped.
+    hbs = theme_dir / "index.hbs"
+    if hbs.is_file():
+        template = hbs.read_text(encoding="utf-8")
+        stripped = re.sub(r"[ \t]*<li><a href=\"https://www\.npmjs\.com/[^\"]*\">npm</a></li>\r?\n", "", template)
+        if stripped != template:
+            hbs.write_text(stripped, encoding="utf-8")
 
     raw = book.read_text(encoding="utf-8")
     updated = raw.replace('preferred-dark-theme = "navy"', 'preferred-dark-theme = "light"')

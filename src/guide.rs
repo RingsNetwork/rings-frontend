@@ -131,11 +131,10 @@ const RUNTIMES: [Runtime; 4] = [
     Runtime {
         label: "Browser",
         title: "Wasm node",
-        body: "The same node compiled to WebAssembly. Run it in the hosted console on this site, or embed the npm package in your own page and drive it from JavaScript.",
+        body: "The same node compiled to WebAssembly. Run it in the hosted console on this site, or build it from source with cargo and wasm-bindgen and drive it from JavaScript in your own page.",
         links: &[
             SiteLink::Page(ShellPage::Console),
             SiteLink::Chapter(Chapter::BuildForWasm),
-            SiteLink::Project(ProjectLink::Npm),
         ],
     },
     Runtime {
@@ -212,9 +211,17 @@ const STEPS: [Step; 3] = [
     Step {
         index: "02",
         title: "Start a browser node",
-        summary: "Load the npm package, construct a provider from your account and a signer, start listening, and join through a seed node's HTTP endpoint.",
+        summary: "Build the Wasm node from source, import the generated module, construct a provider from your account and a signer, start listening, and join through a seed node's HTTP endpoint.",
         code: concat!(
-            "import init, { Provider } from \"@ringsnetwork/rings-node\";\n",
+            "# build the browser node from source\n",
+            "cargo build -p rings-node --lib --release \\\n",
+            "  --target wasm32-unknown-unknown \\\n",
+            "  --no-default-features --features browser\n",
+            "wasm-bindgen --out-dir pkg --target web \\\n",
+            "  target/wasm32-unknown-unknown/release/rings_node.wasm\n",
+            "\n",
+            "// in your page\n",
+            "import init, { Provider } from \"./pkg/rings_node.js\";\n",
             "\n",
             "await init();\n",
             "const provider = await new Provider(\n",

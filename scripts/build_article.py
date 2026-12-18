@@ -289,7 +289,6 @@ def site_footer_html() -> str:
             <li><a href="https://github.com/RingsNetwork/rings">GitHub</a></li>
             <li><a href="https://github.com/RingsNetwork/rings/releases">Releases</a></li>
             <li><a href="https://crates.io/crates/rings-node">crates.io</a></li>
-            <li><a href="https://www.npmjs.com/package/@ringsnetwork/rings-node">npm</a></li>
             <li><a href="https://rings.rs/llms.txt">llms.txt</a></li>
           </ul>
         </nav>
