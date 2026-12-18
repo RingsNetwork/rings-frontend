@@ -61,8 +61,8 @@ fn append_landing_header(css: &mut String, theme: Theme) {
         ("border", "0"),
         ("border-bottom", border(theme.line)),
         ("border-radius", "0"),
-        ("background", "rgba(251, 246, 235, 0.96)"),
-        ("box-shadow", "0 1px 0 rgba(17, 24, 39, 0.04)"),
+        ("background", "rgba(250, 246, 238, 0.96)"),
+        ("box-shadow", "0 1px 0 rgba(35, 31, 30, 0.04)"),
     ]);
 }
 
@@ -91,7 +91,7 @@ fn append_header_brand(css: &mut String, theme: Theme) {
         ("white-space", "nowrap"),
     ]);
     rule(css, ".landing-header-brand span:last-child", &[
-        ("color", "#667085"),
+        ("color", "#6f6560"),
         ("font-size", "0.75rem"),
         ("line-height", "1.15"),
     ]);
@@ -102,7 +102,7 @@ fn append_header_brand(css: &mut String, theme: Theme) {
         ("flex", "0 0 auto"),
         ("place-items", "center"),
         ("border-radius", "8px"),
-        ("background", "#111827"),
+        ("background", "#231f1e"),
         ("color", "#fff"),
     ]);
     rule(css, ".landing-header-logo", &[

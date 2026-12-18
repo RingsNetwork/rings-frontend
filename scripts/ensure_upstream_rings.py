@@ -92,6 +92,37 @@ def normalize_upstream_rist_branding(upstream_dir: Path) -> None:
             llms.write_text(updated_l, encoding="utf-8")
 
 
+SITE_DOCS_CSS = "rings-site.css"
+
+
+def apply_site_docs_theme(upstream_dir: Path, frontend_root: Path = FRONTEND_ROOT) -> None:
+    """Layer the site's light docs theme over the pinned upstream book, idempotently.
+
+    Copies `docs-theme/rings-site.css` into `docs/theme/`, appends it to `additional-css` so it
+    loads after upstream `theme/rings.css`, and pins `preferred-dark-theme` to `light` so a
+    system dark preference no longer switches the book to the upstream slate theme.
+    """
+
+    source = frontend_root / "docs-theme" / SITE_DOCS_CSS
+    theme_dir = upstream_dir / "docs" / "theme"
+    book = upstream_dir / "docs" / "book.toml"
+    if not (source.is_file() and theme_dir.is_dir() and book.is_file()):
+        return
+
+    shutil.copyfile(source, theme_dir / SITE_DOCS_CSS)
+
+    raw = book.read_text(encoding="utf-8")
+    updated = raw.replace('preferred-dark-theme = "navy"', 'preferred-dark-theme = "light"')
+    site_css = f'"theme/{SITE_DOCS_CSS}"'
+    if site_css not in updated:
+        updated = updated.replace(
+            'additional-css = ["theme/rings.css"]',
+            f'additional-css = ["theme/rings.css", {site_css}]',
+        )
+    if updated != raw:
+        book.write_text(updated, encoding="utf-8")
+
+
 def ensure_upstream_rings(frontend_root: Path = FRONTEND_ROOT) -> Path:
     """Return a ready upstream `rings` directory matching `RINGS_UPSTREAM_DIR` or `rings-upstream.json`."""
 
@@ -114,6 +145,7 @@ def ensure_upstream_rings(frontend_root: Path = FRONTEND_ROOT) -> Path:
     if marker_path.is_file() and sentinel.is_file():
         if marker_path.read_text(encoding="utf-8").strip() == expected_pin:
             normalize_upstream_rist_branding(cache_dir)
+            apply_site_docs_theme(cache_dir, frontend_root)
             return cache_dir
 
     if cache_dir.exists():
@@ -138,6 +170,7 @@ def ensure_upstream_rings(frontend_root: Path = FRONTEND_ROOT) -> Path:
         raise RuntimeError(f"fetched {expected_pin} into {cache_dir}, but {sentinel} is missing")
 
     normalize_upstream_rist_branding(cache_dir)
+    apply_site_docs_theme(cache_dir, frontend_root)
     marker_path.write_text(f"{expected_pin}\n", encoding="utf-8")
     return cache_dir
 

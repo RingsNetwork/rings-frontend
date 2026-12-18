@@ -7,7 +7,7 @@ pub(super) fn append(css: &mut String, theme: Theme) {
         css,
         ".topology-shell .dialog-backdrop,.topology-shell .dialog-backdrop:hover,.topology-shell .dialog-backdrop:focus-visible",
         &[
-            ("background", "rgba(17, 24, 39, 0.38)"),
+            ("background", "rgba(35, 31, 30, 0.38)"),
             ("border-color", "transparent"),
             ("color", "transparent"),
         ],
@@ -34,8 +34,8 @@ pub(super) fn append(css: &mut String, theme: Theme) {
         css,
         ".topology-shell .dialog-tab:hover,.topology-shell .dialog-tab.active",
         &[
-            ("border-color", "#111827"),
-            ("background", "#111827"),
+            ("border-color", "#231f1e"),
+            ("background", "#231f1e"),
             ("color", "#fff"),
         ],
     );

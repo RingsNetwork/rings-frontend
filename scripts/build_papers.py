@@ -1104,7 +1104,7 @@ def render_pgfplots_axis_svg(axis_tex: str) -> str:
     svg: list[str] = [
         f'<svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{html.escape(xlabel)} vs {html.escape(ylabel)}">',
         '<rect x="0" y="0" width="100%" height="100%" fill="#fffdf9" rx="6"/>',
-        f'<rect x="{pad_l}" y="{pad_t}" width="{pw}" height="{ph}" fill="#ffffff" stroke="#d7c6aa" stroke-width="1"/>',
+        f'<rect x="{pad_l}" y="{pad_t}" width="{pw}" height="{ph}" fill="#ffffff" stroke="#d8cdbb" stroke-width="1"/>',
     ]
 
     # Grid & X ticks
@@ -1115,7 +1115,7 @@ def render_pgfplots_axis_svg(axis_tex: str) -> str:
             svg.append(f'<line x1="{px:.1f}" y1="{pad_t}" x2="{px:.1f}" y2="{pad_t + ph}" stroke="#f0e6d5" stroke-width="1"/>')
             lbl = str(int(xv)) if xv == int(xv) else f"{xv:g}"
             svg.append(
-                f'<text x="{px:.1f}" y="{pad_t + ph + 15}" text-anchor="middle" font-size="10" fill="#736453" font-family="ui-monospace, monospace">{html.escape(lbl)}</text>'
+                f'<text x="{px:.1f}" y="{pad_t + ph + 15}" text-anchor="middle" font-size="10" fill="#73665c" font-family="ui-monospace, monospace">{html.escape(lbl)}</text>'
             )
 
     # Y ticks
@@ -1130,16 +1130,16 @@ def render_pgfplots_axis_svg(axis_tex: str) -> str:
             svg.append(f'<line x1="{pad_l}" y1="{py:.1f}" x2="{pad_l + pw}" y2="{py:.1f}" stroke="#f0e6d5" stroke-width="1"/>')
             lbl = f"{yv:.0f}" if abs(yv) >= 10 or yv == int(yv) else f"{yv:.1f}"
             svg.append(
-                f'<text x="{pad_l - 6}" y="{py + 3.5:.1f}" text-anchor="end" font-size="10" fill="#736453" font-family="ui-monospace, monospace">{html.escape(lbl)}</text>'
+                f'<text x="{pad_l - 6}" y="{py + 3.5:.1f}" text-anchor="end" font-size="10" fill="#73665c" font-family="ui-monospace, monospace">{html.escape(lbl)}</text>'
             )
 
-    palette = ["#1d4ed8", "#b42318", "#344054", "#6b7280"]
+    palette = ["#1d4ed8", "#a64b32", "#3d3634", "#6b7280"]
     for idx, (style_str, pts, _) in enumerate(series_list):
-        color = "#101828"
+        color = "#231f1e"
         if "blue" in style_str:
             color = "#1d4ed8"
         elif "red" in style_str:
-            color = "#b42318"
+            color = "#a64b32"
         elif "gray" in style_str:
             color = "#6b7280"
         elif idx < len(palette):
@@ -1161,10 +1161,10 @@ def render_pgfplots_axis_svg(axis_tex: str) -> str:
 
     # Axis titles
     svg.append(
-        f'<text x="{pad_l + pw / 2:.1f}" y="{h - 8}" text-anchor="middle" font-size="11" font-weight="600" fill="#101828">{html.escape(xlabel)}</text>'
+        f'<text x="{pad_l + pw / 2:.1f}" y="{h - 8}" text-anchor="middle" font-size="11" font-weight="600" fill="#231f1e">{html.escape(xlabel)}</text>'
     )
     svg.append(
-        f'<text x="14" y="{pad_t + ph / 2:.1f}" text-anchor="middle" font-size="11" font-weight="600" fill="#101828" transform="rotate(-90 14 {pad_t + ph / 2:.1f})">{html.escape(ylabel)}</text>'
+        f'<text x="14" y="{pad_t + ph / 2:.1f}" text-anchor="middle" font-size="11" font-weight="600" fill="#231f1e" transform="rotate(-90 14 {pad_t + ph / 2:.1f})">{html.escape(ylabel)}</text>'
     )
 
     # Compact legend box
@@ -1172,14 +1172,14 @@ def render_pgfplots_axis_svg(axis_tex: str) -> str:
     leg_y = pad_t + 10
     leg_h = len(series_list) * 15 + 8
     svg.append(
-        f'<rect x="{leg_x}" y="{leg_y}" width="195" height="{leg_h}" rx="4" fill="#fffaf0" fill-opacity="0.92" stroke="#dfd0b7" stroke-width="0.8"/>'
+        f'<rect x="{leg_x}" y="{leg_y}" width="195" height="{leg_h}" rx="4" fill="#fdfbf7" fill-opacity="0.92" stroke="#e5ddcf" stroke-width="0.8"/>'
     )
     for idx, (style_str, _, label) in enumerate(series_list):
-        color = "#101828"
+        color = "#231f1e"
         if "blue" in style_str:
             color = "#1d4ed8"
         elif "red" in style_str:
-            color = "#b42318"
+            color = "#a64b32"
         elif "gray" in style_str:
             color = "#6b7280"
         dash = ""
@@ -1210,8 +1210,8 @@ def render_diagram_svg(label: str) -> str:
             "1. Identity Layer (DID / Delegation)",
         ]
         boxes = "".join(
-            f'<rect x="70" y="{14 + i * 36}" width="320" height="28" rx="5" fill="#fffaf0" stroke="#101828" stroke-width="1.3"/>'
-            f'<text x="230" y="{32 + i * 36}" text-anchor="middle" font-size="12" font-weight="700" fill="#101828">{n}</text>'
+            f'<rect x="70" y="{14 + i * 36}" width="320" height="28" rx="5" fill="#fdfbf7" stroke="#231f1e" stroke-width="1.3"/>'
+            f'<text x="230" y="{32 + i * 36}" text-anchor="middle" font-size="12" font-weight="700" fill="#231f1e">{n}</text>'
             for i, n in enumerate(names)
         )
         return f'<svg viewBox="0 0 460 236" width="460" height="236" role="img" aria-label="Six architectural layers of Rings Network">{boxes}</svg>'
@@ -1236,24 +1236,24 @@ def render_diagram_svg(label: str) -> str:
         h = 74 + len(steps) * 38
         lines = [
             f'<svg viewBox="0 0 440 {h}" width="440" height="{h}" role="img" aria-label="SDP signaling sequence diagram">',
-            '<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#101828"/></marker></defs>',
-            '<rect x="50" y="12" width="90" height="28" rx="5" fill="#fffaf0" stroke="#101828" stroke-width="1.3"/>',
-            '<text x="95" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#101828">Node 1</text>',
-            '<rect x="300" y="12" width="90" height="28" rx="5" fill="#fffaf0" stroke="#101828" stroke-width="1.3"/>',
-            '<text x="345" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#101828">Node 2</text>',
-            f'<line x1="95" y1="40" x2="95" y2="{h - 14}" stroke="#344054" stroke-width="1.4"/>',
-            f'<line x1="345" y1="40" x2="345" y2="{h - 14}" stroke="#344054" stroke-width="1.4"/>',
+            '<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#231f1e"/></marker></defs>',
+            '<rect x="50" y="12" width="90" height="28" rx="5" fill="#fdfbf7" stroke="#231f1e" stroke-width="1.3"/>',
+            '<text x="95" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#231f1e">Node 1</text>',
+            '<rect x="300" y="12" width="90" height="28" rx="5" fill="#fdfbf7" stroke="#231f1e" stroke-width="1.3"/>',
+            '<text x="345" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="#231f1e">Node 2</text>',
+            f'<line x1="95" y1="40" x2="95" y2="{h - 14}" stroke="#3d3634" stroke-width="1.4"/>',
+            f'<line x1="345" y1="40" x2="345" y2="{h - 14}" stroke="#3d3634" stroke-width="1.4"/>',
         ]
         for i, (direction, text_lbl) in enumerate(steps):
             y = 70 + i * 36
             if direction == "bi":
                 lines.append(
-                    f'<line x1="102" y1="{y}" x2="338" y2="{y}" stroke="#b42318" stroke-width="1.6" stroke-dasharray="5,3" marker-start="url(#arr)" marker-end="url(#arr)"/>'
+                    f'<line x1="102" y1="{y}" x2="338" y2="{y}" stroke="#a64b32" stroke-width="1.6" stroke-dasharray="5,3" marker-start="url(#arr)" marker-end="url(#arr)"/>'
                 )
             elif direction:
-                lines.append(f'<line x1="95" y1="{y}" x2="338" y2="{y}" stroke="#101828" stroke-width="1.4" marker-end="url(#arr)"/>')
+                lines.append(f'<line x1="95" y1="{y}" x2="338" y2="{y}" stroke="#231f1e" stroke-width="1.4" marker-end="url(#arr)"/>')
             else:
-                lines.append(f'<line x1="345" y1="{y}" x2="102" y2="{y}" stroke="#101828" stroke-width="1.4" marker-end="url(#arr)"/>')
+                lines.append(f'<line x1="345" y1="{y}" x2="102" y2="{y}" stroke="#231f1e" stroke-width="1.4" marker-end="url(#arr)"/>')
             lines.append(f'<text x="220" y="{y - 6}" text-anchor="middle" font-size="11" fill="#253041">{html.escape(text_lbl)}</text>')
         lines.append("</svg>")
         return "".join(lines)
@@ -1270,17 +1270,17 @@ def render_diagram_svg(label: str) -> str:
         ]
         out = [
             '<svg viewBox="0 0 500 265" width="500" height="265" role="img" aria-label="Wasm runtime confinement boundary">',
-            '<defs><marker id="warr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#101828"/></marker></defs>',
+            '<defs><marker id="warr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#231f1e"/></marker></defs>',
         ]
         for cx, t1, t2 in cols:
-            out.append(f'<rect x="{cx - 64}" y="10" width="128" height="38" rx="5" fill="#fffaf0" stroke="#101828" stroke-width="1.3"/>')
-            out.append(f'<text x="{cx}" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#101828">{t1}</text>')
-            out.append(f'<text x="{cx}" y="40" text-anchor="middle" font-size="9.5" fill="#736453">{t2}</text>')
-            out.append(f'<line x1="{cx}" y1="48" x2="{cx}" y2="250" stroke="#736453" stroke-width="1.2"/>')
+            out.append(f'<rect x="{cx - 64}" y="10" width="128" height="38" rx="5" fill="#fdfbf7" stroke="#231f1e" stroke-width="1.3"/>')
+            out.append(f'<text x="{cx}" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#231f1e">{t1}</text>')
+            out.append(f'<text x="{cx}" y="40" text-anchor="middle" font-size="9.5" fill="#73665c">{t2}</text>')
+            out.append(f'<line x1="{cx}" y1="48" x2="{cx}" y2="250" stroke="#73665c" stroke-width="1.2"/>')
         for idx, (x1, x2, lbl) in enumerate(msgs):
             y = 74 + idx * 30
             dx = -6 if x2 > x1 else 6
-            out.append(f'<line x1="{x1}" y1="{y}" x2="{x2 + dx}" y2="{y}" stroke="#101828" stroke-width="1.3" marker-end="url(#warr)"/>')
+            out.append(f'<line x1="{x1}" y1="{y}" x2="{x2 + dx}" y2="{y}" stroke="#231f1e" stroke-width="1.3" marker-end="url(#warr)"/>')
             out.append(f'<text x="{(x1 + x2) / 2}" y="{y - 5}" text-anchor="middle" font-size="10.5" fill="#253041">{html.escape(lbl)}</text>')
         out.append("</svg>")
         return "".join(out)
@@ -1296,14 +1296,14 @@ def render_diagram_svg(label: str) -> str:
         ]
         out = [
             f'<svg viewBox="0 0 300 300" width="290" height="290" role="img" aria-label="16-node Chord ring ({label})">',
-            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#101828" stroke-width="1.5"/>',
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#231f1e" stroke-width="1.5"/>',
         ]
         if label == "dht":
             for i in range(16):
                 for j in (1, 2, 3, 4):
                     dst = (i + (1 << j)) % 16
                     out.append(
-                        f'<line x1="{pts[i][0]:.1f}" y1="{pts[i][1]:.1f}" x2="{pts[dst][0]:.1f}" y2="{pts[dst][1]:.1f}" stroke="#736453" stroke-opacity="0.45" stroke-width="0.9"/>'
+                        f'<line x1="{pts[i][0]:.1f}" y1="{pts[i][1]:.1f}" x2="{pts[dst][0]:.1f}" y2="{pts[dst][1]:.1f}" stroke="#73665c" stroke-opacity="0.45" stroke-width="0.9"/>'
                     )
         else:
             for dst in (2, 3, 5, 9):
@@ -1311,12 +1311,12 @@ def render_diagram_svg(label: str) -> str:
                 x2, y2 = pts[dst]
                 mx, my = (x1 + x2) / 2 * 0.85 + cx * 0.15, (y1 + y2) / 2 * 0.85 + cy * 0.15
                 out.append(
-                    f'<path d="M {x1:.1f} {y1:.1f} Q {mx:.1f} {my:.1f} {x2:.1f} {y2:.1f}" fill="none" stroke="#b42318" stroke-width="1.8"/>'
+                    f'<path d="M {x1:.1f} {y1:.1f} Q {mx:.1f} {my:.1f} {x2:.1f} {y2:.1f}" fill="none" stroke="#a64b32" stroke-width="1.8"/>'
                 )
         for i, (px, py) in enumerate(pts):
-            fill = "#b42318" if (label == "lookup-figure" and i == 1) else "#fffaf0"
-            tcol = "#ffffff" if fill == "#b42318" else "#101828"
-            out.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="11" fill="{fill}" stroke="#101828" stroke-width="1.2"/>')
+            fill = "#a64b32" if (label == "lookup-figure" and i == 1) else "#fdfbf7"
+            tcol = "#ffffff" if fill == "#a64b32" else "#231f1e"
+            out.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="11" fill="{fill}" stroke="#231f1e" stroke-width="1.2"/>')
             out.append(f'<text x="{px:.1f}" y="{py + 3.5:.1f}" text-anchor="middle" font-size="9.5" font-weight="700" fill="{tcol}">{i}</text>')
         out.append("</svg>")
         return "".join(out)
@@ -1324,10 +1324,10 @@ def render_diagram_svg(label: str) -> str:
     if label == "fig:interleaved-ring":
         cx, cy, r = 160, 145, 94
         nodes = [
-            ("A₁₀", -144, "#f3ead8", False),
-            ("B₃₀", -54, "#f3ead8", False),
+            ("A₁₀", -144, "#f5efe4", False),
+            ("B₃₀", -54, "#f5efe4", False),
             ("E₄₀", -6, "#ffffff", True),
-            ("C₅₀", 42, "#dfd0b7", False),
+            ("C₅₀", 42, "#e5ddcf", False),
             ("D₈₀", 142, "#ffffff", True),
         ]
         coords = {
@@ -1336,46 +1336,46 @@ def render_diagram_svg(label: str) -> str:
         }
         out = [
             '<svg viewBox="0 0 320 290" width="320" height="290" role="img" aria-label="Interleaved non-transitive WebRTC cliques sharing bridge C">',
-            f'<circle cx="{cx}" cy="{cy}" r="{r + 22}" fill="none" stroke="#98a2b3" stroke-dasharray="3,3" stroke-width="1.1"/>',
+            f'<circle cx="{cx}" cy="{cy}" r="{r + 22}" fill="none" stroke="#a69c96" stroke-dasharray="3,3" stroke-width="1.1"/>',
         ]
         for u, v in (("A₁₀", "B₃₀"), ("B₃₀", "C₅₀"), ("A₁₀", "C₅₀")):
             out.append(
-                f'<line x1="{coords[u][0]:.1f}" y1="{coords[u][1]:.1f}" x2="{coords[v][0]:.1f}" y2="{coords[v][1]:.1f}" stroke="#101828" stroke-width="1.6"/>'
+                f'<line x1="{coords[u][0]:.1f}" y1="{coords[u][1]:.1f}" x2="{coords[v][0]:.1f}" y2="{coords[v][1]:.1f}" stroke="#231f1e" stroke-width="1.6"/>'
             )
         for u, v in (("C₅₀", "D₈₀"), ("D₈₀", "E₄₀"), ("E₄₀", "C₅₀")):
             out.append(
-                f'<line x1="{coords[u][0]:.1f}" y1="{coords[u][1]:.1f}" x2="{coords[v][0]:.1f}" y2="{coords[v][1]:.1f}" stroke="#b42318" stroke-dasharray="5,3" stroke-width="1.6"/>'
+                f'<line x1="{coords[u][0]:.1f}" y1="{coords[u][1]:.1f}" x2="{coords[v][0]:.1f}" y2="{coords[v][1]:.1f}" stroke="#a64b32" stroke-dasharray="5,3" stroke-width="1.6"/>'
             )
         for name, _, fill, dashed in nodes:
             px, py = coords[name]
             d_attr = ' stroke-dasharray="3,2"' if dashed else ""
             sw = "2.2" if name == "C₅₀" else "1.4"
-            out.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="18" fill="{fill}" stroke="#101828" stroke-width="{sw}"{d_attr}/>')
-            out.append(f'<text x="{px:.1f}" y="{py + 4:.1f}" text-anchor="middle" font-size="11" font-weight="700" fill="#101828">{name}</text>')
+            out.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="18" fill="{fill}" stroke="#231f1e" stroke-width="{sw}"{d_attr}/>')
+            out.append(f'<text x="{px:.1f}" y="{py + 4:.1f}" text-anchor="middle" font-size="11" font-weight="700" fill="#231f1e">{name}</text>')
         out.append("</svg>")
         return "".join(out)
 
     if label == "fig:cycle":
         return (
             '<svg viewBox="0 0 460 150" width="460" height="150" role="img" aria-label="DRanking epoch cycle">'
-            '<defs><marker id="carr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#101828"/></marker></defs>'
-            '<rect x="20" y="20" width="76" height="30" rx="5" fill="#fffaf0" stroke="#101828"/><text x="58" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#101828">W<tspan dy="3" font-size="8.5">k</tspan></text>'
-            '<rect x="135" y="20" width="76" height="30" rx="5" fill="#fffaf0" stroke="#101828"/><text x="173" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#101828">F</text>'
-            '<rect x="250" y="20" width="76" height="30" rx="5" fill="#fffaf0" stroke="#101828"/><text x="288" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#101828">t<tspan dy="3" font-size="8.5">k+1</tspan></text>'
-            '<rect x="365" y="20" width="76" height="30" rx="5" fill="#fffaf0" stroke="#101828"/><text x="403" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#101828">Σ<tspan dy="3" font-size="8.5">k+1</tspan></text>'
-            '<rect x="20" y="92" width="76" height="30" rx="5" fill="#fff8ee" stroke="#b42318"/><text x="58" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#101828">B<tspan dy="3" font-size="8.5">k+1</tspan></text>'
-            '<rect x="135" y="92" width="76" height="30" rx="5" fill="#fff8ee" stroke="#b42318"/><text x="173" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#101828">sortition</text>'
-            '<rect x="250" y="92" width="76" height="30" rx="5" fill="#fff8ee" stroke="#b42318"/><text x="288" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#101828">committee</text>'
-            '<rect x="365" y="92" width="76" height="30" rx="5" fill="#fff8ee" stroke="#b42318"/><text x="403" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#101828">QC<tspan dy="3" font-size="8.5">2/3</tspan></text>'
-            '<line x1="96" y1="35" x2="133" y2="35" stroke="#101828" stroke-width="1.3" marker-end="url(#carr)"/>'
-            '<line x1="211" y1="35" x2="248" y2="35" stroke="#101828" stroke-width="1.3" marker-end="url(#carr)"/>'
-            '<line x1="326" y1="35" x2="363" y2="35" stroke="#101828" stroke-width="1.3" marker-end="url(#carr)"/>'
-            '<line x1="403" y1="50" x2="403" y2="90" stroke="#101828" stroke-width="1.3" marker-end="url(#carr)"/>'
-            '<line x1="96" y1="107" x2="133" y2="107" stroke="#b42318" stroke-width="1.3" marker-end="url(#carr)"/>'
-            '<line x1="211" y1="107" x2="248" y2="107" stroke="#b42318" stroke-width="1.3" marker-end="url(#carr)"/>'
-            '<line x1="326" y1="107" x2="363" y2="107" stroke="#b42318" stroke-width="1.3" marker-end="url(#carr)"/>'
-            '<line x1="268" y1="50" x2="195" y2="90" stroke="#736453" stroke-width="1.2" marker-end="url(#carr)"/>'
-            '<path d="M 403 122 L 403 138 L 58 138 L 58 124" fill="none" stroke="#b42318" stroke-width="1.2" marker-end="url(#carr)"/>'
+            '<defs><marker id="carr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#231f1e"/></marker></defs>'
+            '<rect x="20" y="20" width="76" height="30" rx="5" fill="#fdfbf7" stroke="#231f1e"/><text x="58" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#231f1e">W<tspan dy="3" font-size="8.5">k</tspan></text>'
+            '<rect x="135" y="20" width="76" height="30" rx="5" fill="#fdfbf7" stroke="#231f1e"/><text x="173" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#231f1e">F</text>'
+            '<rect x="250" y="20" width="76" height="30" rx="5" fill="#fdfbf7" stroke="#231f1e"/><text x="288" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#231f1e">t<tspan dy="3" font-size="8.5">k+1</tspan></text>'
+            '<rect x="365" y="20" width="76" height="30" rx="5" fill="#fdfbf7" stroke="#231f1e"/><text x="403" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#231f1e">Σ<tspan dy="3" font-size="8.5">k+1</tspan></text>'
+            '<rect x="20" y="92" width="76" height="30" rx="5" fill="#fff8ee" stroke="#a64b32"/><text x="58" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#231f1e">B<tspan dy="3" font-size="8.5">k+1</tspan></text>'
+            '<rect x="135" y="92" width="76" height="30" rx="5" fill="#fff8ee" stroke="#a64b32"/><text x="173" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#231f1e">sortition</text>'
+            '<rect x="250" y="92" width="76" height="30" rx="5" fill="#fff8ee" stroke="#a64b32"/><text x="288" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#231f1e">committee</text>'
+            '<rect x="365" y="92" width="76" height="30" rx="5" fill="#fff8ee" stroke="#a64b32"/><text x="403" y="111" text-anchor="middle" font-size="12" font-weight="700" fill="#231f1e">QC<tspan dy="3" font-size="8.5">2/3</tspan></text>'
+            '<line x1="96" y1="35" x2="133" y2="35" stroke="#231f1e" stroke-width="1.3" marker-end="url(#carr)"/>'
+            '<line x1="211" y1="35" x2="248" y2="35" stroke="#231f1e" stroke-width="1.3" marker-end="url(#carr)"/>'
+            '<line x1="326" y1="35" x2="363" y2="35" stroke="#231f1e" stroke-width="1.3" marker-end="url(#carr)"/>'
+            '<line x1="403" y1="50" x2="403" y2="90" stroke="#231f1e" stroke-width="1.3" marker-end="url(#carr)"/>'
+            '<line x1="96" y1="107" x2="133" y2="107" stroke="#a64b32" stroke-width="1.3" marker-end="url(#carr)"/>'
+            '<line x1="211" y1="107" x2="248" y2="107" stroke="#a64b32" stroke-width="1.3" marker-end="url(#carr)"/>'
+            '<line x1="326" y1="107" x2="363" y2="107" stroke="#a64b32" stroke-width="1.3" marker-end="url(#carr)"/>'
+            '<line x1="268" y1="50" x2="195" y2="90" stroke="#73665c" stroke-width="1.2" marker-end="url(#carr)"/>'
+            '<path d="M 403 122 L 403 138 L 58 138 L 58 124" fill="none" stroke="#a64b32" stroke-width="1.2" marker-end="url(#carr)"/>'
             "</svg>"
         )
 
@@ -1986,7 +1986,6 @@ def site_header_html() -> str:
       <nav class="rings-nav" aria-label="Site">
         <a href="https://rings.rs/">Home</a>
         <a href="https://rings.rs/#guide">Guide</a>
-        <a href="https://rings.rs/#node">Node</a>
         <a href="https://rings.rs/blog/">Blog</a>
         <a href="https://rings.rs/docs/">Docs</a>
         <a class="active" href="https://rings.rs/papers/" aria-current="page">Whitepaper</a>
@@ -2525,7 +2524,7 @@ def render_papers_hub_html(papers: list[ParsedPaper]) -> str:
     <title>{html.escape(title)}</title>
     <meta name="description" content="{html.escape(description, quote=True)}">
     <meta name="robots" content="max-image-preview:large">
-    <meta name="theme-color" content="#fbf4e6">
+    <meta name="theme-color" content="#faf6ee">
     <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -2611,7 +2610,7 @@ def render_paper_reader_html(paper: ParsedPaper, companions: list[ParsedPaper]) 
     <title>{html.escape(page_title)}</title>
     <meta name="description" content="{html.escape(desc, quote=True)}">
     <meta name="robots" content="max-image-preview:large">
-    <meta name="theme-color" content="#fbf4e6">
+    <meta name="theme-color" content="#faf6ee">
     <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">

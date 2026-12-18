@@ -73,7 +73,7 @@ fn append_mid_breakpoint(css: &mut String) {
             ),
             (
                 ".landing-layer",
-                &[("border-bottom", "0"), ("border-right", border("#ded0bd"))][..],
+                &[("border-bottom", "0"), ("border-right", border("#e5ddcf"))][..],
             ),
             (".landing-layer:last-child", &[("border-right", "0")][..]),
             (
@@ -84,27 +84,29 @@ fn append_mid_breakpoint(css: &mut String) {
                     ("right", "0"),
                     ("bottom", "0"),
                     ("z-index", "60"),
-                    ("display", "grid"),
-                    ("grid-auto-flow", "column"),
-                    ("grid-auto-columns", "minmax(0, 1fr)"),
-                    ("gap", "0"),
+                    // Content-sized items: equal grid cells squeezed the ten-letter
+                    // WHITEPAPER label into its neighbours on a 390px screen.
+                    ("display", "flex"),
+                    ("justify-content", "space-between"),
+                    ("gap", "2px"),
                     ("width", "auto"),
                     ("padding", "8px 4% calc(8px + env(safe-area-inset-bottom))"),
                     ("border", "0"),
-                    ("border-top", "1px solid #d7c6aa"),
+                    ("border-top", "1px solid #d8cdbb"),
                     ("border-radius", "0"),
-                    ("background", "#fbf4e6"),
-                    ("box-shadow", "0 -1px 0 rgba(17, 24, 39, 0.04)"),
+                    ("background", "#faf6ee"),
+                    ("box-shadow", "0 -1px 0 rgba(35, 31, 30, 0.04)"),
                 ][..],
             ),
             (
                 ".app-shell:not(.extension-mode) .landing-header .header-nav-button,.app-shell:not(.extension-mode) .landing-header .header-external-link",
                 &[
-                    ("width", "100%"),
+                    ("width", "auto"),
                     ("min-width", "0"),
                     ("height", "42px"),
                     ("min-height", "42px"),
-                    ("padding", "0 4px"),
+                    ("padding", "0 9px"),
+                    ("letter-spacing", "0.02em"),
                     ("border", "0"),
                     ("border-radius", "4px"),
                     ("background", "transparent"),
@@ -117,14 +119,14 @@ fn append_mid_breakpoint(css: &mut String) {
             (
                 ".app-shell:not(.extension-mode) .landing-header .header-nav-button.active",
                 &[
-                    ("background", "#111827"),
+                    ("background", "#231f1e"),
                     ("color", "#fff"),
                 ][..],
             ),
             (
                 ".app-shell:not(.extension-mode) .landing-header .header-nav-button:hover,.app-shell:not(.extension-mode) .landing-header .header-external-link:hover",
                 &[
-                    ("background", "#111827"),
+                    ("background", "#231f1e"),
                     ("color", "#fff"),
                 ][..],
             ),
@@ -138,12 +140,14 @@ fn append_mid_breakpoint(css: &mut String) {
             ),
             (
                 ".site-page",
+                &[("padding-bottom", "48px")][..],
+            ),
+            // The footer stays visible on narrow screens so its declarations (license, security,
+            // privacy) are reachable everywhere; its bottom padding clears the fixed nav bar.
+            (
+                ".site-footer",
                 &[("padding-bottom", "calc(96px + env(safe-area-inset-bottom))")][..],
             ),
-            // The fixed bottom bar is the mobile navigation; the footer's link columns would
-            // repeat it and its declarations would sit under it, so the footer is a wide-screen
-            // surface only.
-            (".site-footer", &[("display", "none")][..]),
             (
                 ".guide-runtime-grid,.guide-step",
                 &[("grid-template-columns", "1fr")][..],
@@ -203,25 +207,28 @@ fn append_mobile_navigation(css: &mut String) {
                     ("right", "0"),
                     ("bottom", "0"),
                     ("z-index", "60"),
-                    ("display", "grid"),
-                    ("grid-auto-flow", "column"),
-                    ("grid-auto-columns", "minmax(0, 1fr)"),
-                    ("gap", "0"),
+                    // Content-sized items: equal grid cells squeezed the ten-letter
+                    // WHITEPAPER label into its neighbours on a 390px screen.
+                    ("display", "flex"),
+                    ("justify-content", "space-between"),
+                    ("gap", "2px"),
                     ("width", "auto"),
                     ("padding", "8px 4% calc(8px + env(safe-area-inset-bottom))"),
                     ("border", "0"),
-                    ("border-top", "1px solid #d7c6aa"),
+                    ("border-top", "1px solid #d8cdbb"),
                     ("border-radius", "0"),
-                    ("background", "#fbf4e6"),
-                    ("box-shadow", "0 -1px 0 rgba(17, 24, 39, 0.04)"),
+                    ("background", "#faf6ee"),
+                    ("box-shadow", "0 -1px 0 rgba(35, 31, 30, 0.04)"),
                 ][..],
             ),
             (
                 ".app-shell:not(.extension-mode) .landing-header .header-nav-button,.app-shell:not(.extension-mode) .landing-header .header-external-link",
                 &[
+                    ("width", "auto"),
                     ("height", "42px"),
                     ("min-height", "42px"),
-                    ("padding", "0 4px"),
+                    ("padding", "0 9px"),
+                    ("letter-spacing", "0.02em"),
                     ("border", "0"),
                     ("border-radius", "4px"),
                     ("background", "transparent"),
@@ -230,7 +237,7 @@ fn append_mobile_navigation(css: &mut String) {
             (
                 ".app-shell:not(.extension-mode) .landing-header .header-nav-button:hover,.app-shell:not(.extension-mode) .landing-header .header-external-link:hover,.app-shell:not(.extension-mode) .landing-header .header-nav-button.active",
                 &[
-                    ("background", "#111827"),
+                    ("background", "#231f1e"),
                     ("color", "#fff"),
                 ][..],
             ),
@@ -242,9 +249,10 @@ fn append_mobile_navigation(css: &mut String) {
                 ".site-page",
                 &[
                     ("gap", "34px"),
-                    ("padding", "0 10% calc(96px + env(safe-area-inset-bottom))"),
+                    ("padding", "0 10% 48px"),
                 ][..],
             ),
+            (".site-footer-grid", &[("grid-template-columns", "1fr")][..]),
         ],
     );
 }
@@ -261,7 +269,7 @@ fn append_mobile_landing(css: &mut String) {
             ),
             (
                 ".landing-hero::before",
-                &[("background", "linear-gradient(180deg, rgba(251, 244, 230, 0.96) 0%, rgba(251, 244, 230, 0.9) 48%, rgba(251, 244, 230, 0.38) 100%)")][..],
+                &[("background", "linear-gradient(180deg, rgba(250, 246, 238, 0.96) 0%, rgba(250, 246, 238, 0.9) 48%, rgba(250, 246, 238, 0.38) 100%)")][..],
             ),
             (".landing-hero h1", &[("font-size", "2.55rem")][..]),
             (".landing-lede", &[("font-size", "1rem")][..]),
@@ -285,6 +293,26 @@ fn append_mobile_landing(css: &mut String) {
             (
                 ".landing-layer",
                 &[("grid-template-columns", "34px minmax(0, 1fr)")][..],
+            ),
+            // Phones: the seven layer tabs stack as a list. The mid-width horizontal strip
+            // clipped the second tab at the screen edge with no hint that it scrolls.
+            (
+                ".landing-layer-stack",
+                &[
+                    ("grid-auto-flow", "row"),
+                    ("grid-auto-columns", "auto"),
+                    ("overflow-x", "visible"),
+                ][..],
+            ),
+            (
+                ".landing-layer",
+                &[("border-right", "0"), ("border-bottom", border("#e5ddcf"))][..],
+            ),
+            (".landing-layer:last-child", &[("border-bottom", "0")][..]),
+            // Long commands wrap inside code blocks instead of being cut at the right edge.
+            (
+                ".landing-code,.landing-code code",
+                &[("white-space", "pre-wrap"), ("overflow-wrap", "anywhere")][..],
             ),
             (
                 ".landing-layer-detail-heading",

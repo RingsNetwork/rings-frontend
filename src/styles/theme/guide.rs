@@ -20,7 +20,9 @@ fn append_heading(css: &mut String, theme: Theme) {
         ("gap", "18px"),
         ("padding", "64px 0 8px"),
     ]);
-    rule(css, ".guide-heading h2", &[
+    // The page title is the guide's only `h1`; the base stylesheet's uppercase console `h1`
+    // rule is reset here so the document heading keeps its sentence case.
+    rule(css, ".guide-heading h1", &[
         ("margin", "0"),
         ("color", theme.ink),
         ("font-size", "3rem"),
@@ -76,8 +78,8 @@ fn append_runtime_cards(css: &mut String, theme: Theme) {
         ("cursor", "pointer"),
     ]);
     rule(css, ".guide-card-link:hover", &[
-        ("border-color", "#111827"),
-        ("background", "#111827"),
+        ("border-color", "#231f1e"),
+        ("background", "#231f1e"),
         ("color", "#fff"),
     ]);
 }

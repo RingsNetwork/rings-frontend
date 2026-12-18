@@ -31,7 +31,7 @@ fn heading_section() -> Html {
     html! {
         <header class="guide-heading">
             <p class="landing-kicker">{ "Guide" }</p>
-            <h2 id="guide-title">{ "Run a Rings node your way." }</h2>
+            <h1 id="guide-title">{ "Run a Rings node your way." }</h1>
             <p class="landing-lede">
                 { "Pick a runtime, run its first commands, then follow the linked chapter. The documentation is the full reference; this page is the short route into it." }
             </p>

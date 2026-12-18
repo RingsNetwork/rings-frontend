@@ -22,8 +22,8 @@ fn append_band(css: &mut String, theme: Theme) {
         ("margin-top", "24px"),
         ("padding", "56px 10% 36px"),
         ("border-top", border(theme.line)),
-        ("background", "#101828"),
-        ("color", "#d0d5dd"),
+        ("background", "#231f1e"),
+        ("color", "#dcd4cc"),
         ("font-family", SERIF_FONT),
     ]);
     rule(css, ".site-footer-grid", &[
@@ -50,7 +50,7 @@ fn append_brand(css: &mut String) {
         ("height", "38px"),
         ("padding", "7px"),
         ("border-radius", "8px"),
-        ("background", "#1f2937"),
+        ("background", "#3a3331"),
         ("object-fit", "contain"),
     ]);
     rule(css, ".site-footer-brand strong", &[
@@ -60,7 +60,7 @@ fn append_brand(css: &mut String) {
     ]);
     rule(css, ".site-footer-brand p", &[
         ("margin", "0"),
-        ("color", "#98a2b3"),
+        ("color", "#a69c96"),
         ("font-size", "0.9rem"),
         ("line-height", "1.64"),
     ]);
@@ -95,7 +95,7 @@ fn append_columns(css: &mut String) {
         ("padding", "0"),
         ("border", "0"),
         ("background", "none"),
-        ("color", "#d0d5dd"),
+        ("color", "#dcd4cc"),
         ("font-family", "inherit"),
         ("font-size", "0.92rem"),
         ("font-weight", "400"),
@@ -140,7 +140,7 @@ fn append_notices(css: &mut String) {
     ]);
     rule(css, ".site-footer-notice dd", &[
         ("margin", "0"),
-        ("color", "#98a2b3"),
+        ("color", "#a69c96"),
         ("font-size", "0.84rem"),
         ("line-height", "1.62"),
     ]);
@@ -155,11 +155,11 @@ fn append_bottom(css: &mut String) {
         ("justify-content", "space-between"),
         ("padding-top", "20px"),
         ("border-top", "1px solid rgba(255, 255, 255, 0.1)"),
-        ("color", "#667085"),
+        ("color", "#6f6560"),
         ("font-size", "0.8rem"),
     ]);
     rule(css, ".site-footer-bottom-link", &[
-        ("color", "#98a2b3"),
+        ("color", "#a69c96"),
         ("text-decoration", "none"),
     ]);
     rule(css, ".site-footer-bottom-link:hover", &[

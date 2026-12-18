@@ -345,7 +345,9 @@ fn landing_feature(title: &'static str, body: &'static str, image_src: &'static 
                 class="landing-feature-illustration"
                 src={image_src}
                 alt=""
-                loading="lazy"
+                // Eager: these render inside the inner `.site-document` scroll container,
+                // where native lazy loading left the first cards blank on first paint.
+                loading="eager"
                 decoding="async"
                 aria-hidden="true"
             />

@@ -578,8 +578,8 @@ code {
   width: 100vw;
   height: 100dvh;
   min-height: 0;
-  background: #f3ead8;
-  color: #111827;
+  background: #f5efe4;
+  color: #231f1e;
   font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Baskerville, "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
   overflow: hidden;
 }
@@ -587,7 +587,7 @@ code {
 .webview-viewport {
   width: 100%;
   height: 100%;
-  background: #fffaf0;
+  background: #fdfbf7;
 }
 
 .rail-telemetry {
