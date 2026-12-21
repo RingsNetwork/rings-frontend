@@ -172,7 +172,9 @@ fn scoped_storage_name(base: &str, did: rings_node::prelude::rings_core::dht::Di
 /// Authorize a session [`DelegateeKey`] with the connected wallet without opening storage.
 pub async fn authorize_delegatee_key(wallet: &WalletAccount) -> Result<DelegateeKey, String> {
     let mut builder = DelegationBuilder::new(wallet.account.clone(), wallet.account_type.clone());
-    let proof = builder.unsigned_proof();
+    let proof = builder
+        .unsigned_proof()
+        .map_err(|error| format!("failed to build session proof: {error}"))?;
     let signature = wallet.sign_session_proof(&proof).await?;
     builder = builder.set_delegator_signature(signature);
     builder

@@ -6,7 +6,7 @@
   ],
   "description": "Rings Network browser console, landing & article site (rings.rs), Onion WebView, and Chrome MV3 extension.",
   "homepage": "https://rings.rs",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "license": "AGPL-3.0-only",
   "repository": {
     "type": "git",
