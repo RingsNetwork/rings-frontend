@@ -11,8 +11,8 @@ use js_sys::Array;
 use js_sys::Object;
 use js_sys::Reflect;
 use js_sys::Uint8Array;
+use rings_node::prelude::rings_core::delegation::Account;
 use rings_node::prelude::rings_core::ecc::signers::secp256r1;
-use rings_node::prelude::rings_core::ecc::AccountVerifier;
 use wasm_bindgen::closure::Closure;
 use wasm_bindgen::JsCast;
 use wasm_bindgen::JsValue;
@@ -641,7 +641,7 @@ async fn verify_persisted_webcrypto_record(record: &JsValue) -> Result<WalletAcc
         account_type: "secp256r1".to_string(),
         handle: private_key,
     };
-    let verifier = AccountVerifier::from_account_parts(&candidate.account, &candidate.account_type)
+    let verifier = Account::from_account_parts(&candidate.account, &candidate.account_type)
         .map_err(|error| format!("persisted WebCrypto public key invalid: {error}"))?;
     let probe = "rings-webcrypto-key-check";
     let sig = candidate.sign_session_proof(probe).await?;
@@ -1190,6 +1190,10 @@ mod wasm_tests {
         let mut builder =
             DelegationBuilder::new(account.account.clone(), account.account_type.clone());
         let proof = builder.unsigned_proof();
+        assert!(proof.is_ok());
+        let Ok(proof) = proof else {
+            return;
+        };
         let signature = account.sign_session_proof(&proof).await;
         assert!(signature.is_ok());
         let Ok(signature) = signature else {
@@ -1218,6 +1222,10 @@ mod wasm_tests {
         let mut second_builder =
             DelegationBuilder::new(second.account.clone(), second.account_type.clone());
         let second_proof = second_builder.unsigned_proof();
+        assert!(second_proof.is_ok());
+        let Ok(second_proof) = second_proof else {
+            return;
+        };
         let second_sig = second.sign_session_proof(&second_proof).await;
         assert!(second_sig.is_ok());
         let Ok(second_sig) = second_sig else {
