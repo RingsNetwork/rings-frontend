@@ -8,7 +8,7 @@ To achieve that, we need to make browsers connect directly to each other, make n
 
 There are about four or five major types of DHT algorithms. Some of them are widely applied, like KAD. It is used by Ethereum, eDonkey, IPFS, and a lot of other networks. But I decided to choose Chord as our DHT algorithm. The main reason for this is that Chord is more algebraic than all the others.
 
-From the first line of code of Rings Network, abstract algebra plays a very important role. For example, when we used ECC as our signature algorithm, we coded it as a cyclic group over a finite field (it was replaced by a post-quantum lattice algorithm in a recent PR). The same reason also applies to Chord: Chord is a 160-bit Abelian group, and if we add a multiplication operation, it becomes a ring. That means we can play more cryptographic tricks on it, such as secret-sharing algorithms.
+From the first line of code of Rings Network, abstract algebra plays a very important role. For example, when we used ECC as our signature algorithm, we coded it as a cyclic group over a finite field (we later upgraded this to hybrid post-quantum cryptography in 1.0). The same reason also applies to Chord: Chord is a 160-bit Abelian group, and if we add a multiplication operation, it becomes a ring. That means we can play more cryptographic tricks on it, such as secret-sharing algorithms.
 
 And on the other hand, because Chord is not like Kademlia, which is widely used in the real world, in the last four years we also had to face and solve a lot of challenges. One of them is data consistency, and we use a semilattice-based CRDT to solve it. And another challenge is overlapping sub-rings. For that, we adopted the Zave stabilization model. I will not write too many details in this article, but now it works great, and we even did formal verification to make sure it is implemented correctly.
 
@@ -28,7 +28,11 @@ The nature of TURN is a relay server, so we built a decentralized TURN relay bas
 
 ![Fig. 4. Decentralized TURN over hidden onion hops for peers behind symmetric NATs or strict firewalls.](/assets/blog/rings-1-0-is-here/figure-4.png)
 
-So, in summary, Rings Network is the first symmetric decentralized network, which even supports browsers connecting to each other (WASM and WebRTC). It has a data availability layer (DHT), a privacy layer (Onion Router), and so on.
+There is one more thing we added for 1.0: post-quantum cryptography. Standard WebRTC uses DTLS, which still relies on classical key exchange in browsers today. That leaves traffic open to "harvest now, decrypt later" attacks, where someone records encrypted packets now and waits for quantum computers to break ECC later.
+
+So in Rings 1.0, we upgraded the cryptographic stack to hybrid post-quantum algorithms, pairing `secp256k1` with NIST's `ML-KEM-768` for key exchange and `ML-DSA-44` for session signatures. Since browsers do not give us post-quantum WebRTC links yet, we run an inner 1-RTT hybrid KEM handshake on top of WebRTC, and use the same hybrid KEM for E2E streams, sealed mail, Sphinx onion hops, and TURN tickets. For root identities, you can still use existing wallets like Ethereum or Solana, or choose native post-quantum accounts based on `ML-DSA-44` or `SLH-DSA`. All of it runs in WASM and still fits inside the browser's 16 KB WebRTC message limit.
+
+So, in summary, Rings Network is the first symmetric decentralized network, which even supports browsers connecting to each other (WASM and WebRTC). It has a data availability layer (DHT), a privacy layer (Onion Router), decentralized TURN, and hybrid post-quantum cryptography across the stack.
 
 ![Fig. 5. Rings 1.0 symmetric architecture stack shared identically by Web Browser (WASM) and Native (Rust) peers.](/assets/blog/rings-1-0-is-here/figure-5.png)
 
